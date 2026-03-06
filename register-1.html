@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Step 1 — Student &amp; Guardian Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#102c26', 'primary-fg': '#f7e7ce', secondary: '#f7e7ce', border: '#d4c4aa', muted: '#f4f5f5', 'muted-fg': '#5a7a72', destructive: '#c0392b' }, fontFamily: { display: ['"Poppins"', 'sans-serif'], body: ['"Inter"', 'sans-serif'] }, borderRadius: { card: '12px', input: '8px' }, boxShadow: { card: '0 4px 24px rgba(16,44,38,0.10)' } } } }</script>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f7f7f5;
+    }
+
+    .font-display {
+      font-family: "Poppins", sans-serif;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .anim {
+      animation: fadeUp .4s ease forwards;
+    }
+
+    #prog-fill {
+      transition: width .4s ease;
+    }
+
+    .field-label {
+      display: block;
+      font-size: .875rem;
+      font-weight: 500;
+      color: #102c26;
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      display: block;
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid #d4c4aa;
+      border-radius: 8px;
+      background: #fff;
+      font-size: .875rem;
+      color: #102c26;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      font-family: "Inter", sans-serif;
+    }
+
+    .field-input:focus {
+      border-color: #102c26;
+      box-shadow: 0 0 0 3px rgba(16, 44, 38, 0.1);
+    }
+
+    .field-input::placeholder {
+      color: #5a7a72;
+    }
+
+    .field-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a7a72' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+    }
+
+    .cb-box {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border: 2px solid #d4c4aa;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      transition: all .2s;
+      position: relative;
+      margin-top: 1px;
+    }
+
+    .cb-box:checked {
+      background: #102c26;
+      border-color: #102c26;
+    }
+
+    .cb-box:checked::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 6px;
+      height: 10px;
+      border: 2px solid #f7e7ce;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+    }
+
+    .sub-card {
+      background: rgba(244, 245, 245, 0.4);
+      border: 1px solid rgba(212, 196, 170, 0.5);
+      border-radius: 10px;
+      padding: 20px;
+      border-left: 4px solid #102c26;
+    }
+
+    .section-heading {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #102c26;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 196, 170, 0.5);
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen" style="background:#f7f7f5;">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white border-b shadow-sm"
+    style="border-color:#d4c4aa;box-shadow:0 1px 8px rgba(16,44,38,0.07)">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-muted flex items-center justify-center" style="border:1px solid #d4c4aa">
+          <img src="assets/cambridge-logo.jpg" alt="Logo">
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-display font-bold text-sm text-primary">Cambridgeshire</div>
+          <div class="text-xs text-muted-fg">Enrollment Portal</div>
+        </div>
+      </a>
+      <div class="text-sm text-muted-fg">
+        <span class="hidden sm:inline">Need help? </span>
+        <a href="mailto:support@cambridgeshire.edu"
+          class="text-primary font-medium hover:underline underline-offset-4">Contact Support</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-24">
+
+    <!-- Step Progress -->
+    <div class="mb-10 anim">
+      <div class="relative flex items-start justify-between py-2">
+        <!-- Track -->
+        <div class="absolute hidden sm:block"
+          style="top:20px;left:40px;right:40px;height:2px;background:#d4c4aa;z-index:0">
+          <div id="prog-fill" style="height:100%;background:#102c26;width:0%"></div>
+        </div>
+        <!-- Step 1 active -->
+        <div class="flex flex-col items-center gap-2 z-10 bg-transparent sm:bg-white sm:px-2">
+          <div
+            class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold transition-all"
+            style="border-color:#102c26;background:#102c26;color:#f7e7ce">1</div>
+          <span class="text-xs font-medium text-center hidden sm:block max-w-[80px] leading-tight"
+            style="color:#102c26">Guardian &amp; Student</span>
+        </div>
+        <!-- Step 2 -->
+        <div class="flex flex-col items-center gap-2 z-10 bg-transparent sm:bg-white sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold"
+            style="border-color:#d4c4aa;background:#fff;color:#5a7a72">2</div>
+          <span class="text-xs font-medium text-center hidden sm:block max-w-[80px] leading-tight text-muted-fg">Pick
+            &amp; Drop Auth</span>
+        </div>
+        <!-- Step 3 -->
+        <div class="flex flex-col items-center gap-2 z-10 bg-transparent sm:bg-white sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold"
+            style="border-color:#d4c4aa;background:#fff;color:#5a7a72">3</div>
+          <span class="text-xs font-medium text-center hidden sm:block max-w-[80px] leading-tight text-muted-fg">Medical
+            History</span>
+        </div>
+        <!-- Step 4 -->
+        <div class="flex flex-col items-center gap-2 z-10 bg-transparent sm:bg-white sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold"
+            style="border-color:#d4c4aa;background:#fff;color:#5a7a72">4</div>
+          <span class="text-xs font-medium text-center hidden sm:block max-w-[80px] leading-tight text-muted-fg">ABA
+            Assessment</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-card shadow-card anim"
+      style="border:1px solid #d4c4aa;box-shadow:0 4px 24px rgba(16,44,38,0.10)">
+      <div class="p-6 sm:p-8">
+
+        <!-- Card Header -->
+        <div class="flex items-start gap-3 pb-5 border-b" style="border-color:#d4c4aa">
+          <div class="p-2 rounded-lg" style="background:rgba(16,44,38,0.08)">
+            <svg class="w-6 h-6" style="color:#102c26" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-2xl text-primary">Student &amp; Guardian Information</h2>
+            <p class="text-sm text-muted-fg mt-1">Please fill out all mandatory fields accurately to ensure a smooth
+              enrollment process.</p>
+          </div>
+        </div>
+
+        <form onsubmit="event.preventDefault();window.location.href='register-2.html'" class="mt-8 space-y-10">
+
+          <!-- ── Student Details ── -->
+          <div>
+            <div class="section-heading">Student Details</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+              <div><label class="field-label">First Name <span style="color:#c0392b">*</span></label><input type="text"
+                  placeholder="e.g. qwe" required class="field-input" /></div>
+              <div><label class="field-label">Middle Name</label><input type="text" placeholder="e.g. qwe"
+                  class="field-input" /></div>
+              <div class="sm:col-span-2 lg:col-span-1"><label class="field-label">Last Name <span
+                    style="color:#c0392b">*</span></label><input type="text" placeholder="e.g. qwe" required
+                  class="field-input" /></div>
+              <div><label class="field-label">Date of Birth <span style="color:#c0392b">*</span></label><input
+                  type="date" required class="field-input" /></div>
+              <div><label class="field-label">Age <span style="color:#c0392b">*</span></label><input type="number"
+                  min="0" max="18" placeholder="e.g. 4" required class="field-input" /></div>
+              <div><label class="field-label">Gender</label>
+                <select class="field-input field-select">
+                  <option value="">Select…</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div><label class="field-label">Civil Status</label><input type="text" placeholder="e.g. Single"
+                  class="field-input" /></div>
+              <div><label class="field-label">Citizenship</label><input type="text" placeholder="e.g. Filipino"
+                  class="field-input" /></div>
+              <div><label class="field-label">Religion</label><input type="text" placeholder="e.g. Catholic"
+                  class="field-input" /></div>
+              <div><label class="field-label">Primary Language</label><input type="text"
+                  placeholder="e.g. English, Tagalog" class="field-input" /></div>
+              <div><label class="field-label">Height (cm)</label><input type="number" placeholder="100"
+                  class="field-input" /></div>
+              <div><label class="field-label">Weight (kg)</label><input type="number" placeholder="20"
+                  class="field-input" /></div>
+            </div>
+            <div><label class="field-label">Home Address <span style="color:#c0392b">*</span></label><input type="text"
+                placeholder="Street, Barangay, City, Province, ZIP" required class="field-input" /></div>
+          </div>
+
+          <!-- ── Guardian Details ── -->
+          <div>
+            <div class="section-heading">Guardian Details</div>
+            <div class="space-y-5">
+              <!-- Father -->
+              <div class="sub-card">
+                <h4 class="text-xs font-semibold uppercase tracking-wider mb-4" style="color:#102c26">Father's
+                  Information</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div><label class="field-label">Full Name</label><input type="text" placeholder="qwe"
+                      class="field-input" /></div>
+                  <div><label class="field-label">Occupation</label><input type="text" placeholder="Engineer"
+                      class="field-input" /></div>
+                  <div><label class="field-label">Contact Number</label><input type="tel" placeholder="+63 900 000 0000"
+                      class="field-input" /></div>
+                  <div><label class="field-label">Email Address</label><input type="email"
+                      placeholder="father@email.com" class="field-input" /></div>
+                </div>
+              </div>
+              <!-- Mother -->
+              <div class="sub-card">
+                <h4 class="text-xs font-semibold uppercase tracking-wider mb-4" style="color:#102c26">Mother's
+                  Information</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div><label class="field-label">Full Name</label><input type="text" placeholder="qwe"
+                      class="field-input" /></div>
+                  <div><label class="field-label">Occupation</label><input type="text" placeholder="qwe"
+                      class="field-input" /></div>
+                  <div><label class="field-label">Contact Number</label><input type="tel" placeholder="+63 900 000 0000"
+                      class="field-input" /></div>
+                  <div><label class="field-label">Email Address</label><input type="email"
+                      placeholder="mother@email.com" class="field-input" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Program Selection ── -->
+          <div>
+            <div class="section-heading flex items-center gap-2">
+              <svg class="w-5 h-5" style="color:#102c26" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              Program Selection
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cb-box" /><span
+                  class="text-sm text-primary">Nursery (Ages 3–4)</span></label>
+              <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cb-box" /><span
+                  class="text-sm text-primary">Kindergarten (Ages 4–5)</span></label>
+              <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cb-box" /><span
+                  class="text-sm text-primary">Preparatory (Ages 5–6)</span></label>
+              <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cb-box" /><span
+                  class="text-sm text-primary">SpEd / Intervention Program</span></label>
+            </div>
+            <!-- ABA special row -->
+            <div class="p-4 rounded-xl transition-all"
+              style="background:rgba(16,44,38,0.04);border:1px solid rgba(16,44,38,0.18)">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" id="aba-check" class="cb-box" onchange="toggleABA(this)" />
+                <span class="text-sm font-semibold" style="color:#102c26">Applied Behavior Analysis (ABA) Therapy</span>
+              </label>
+              <div id="aba-timing" class="hidden mt-4 ml-7">
+                <div><label class="field-label">Preferred ABA Timing</label><input type="text"
+                    placeholder="e.g. MWF 9:00 AM – 11:00 AM" class="field-input" /></div>
+                <p class="text-xs mt-2 flex items-center gap-1" style="color:#5a7a72">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                  Selecting ABA will enable the Assessment Form on Step 4.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex justify-end pt-6 border-t" style="border-color:#d4c4aa">
+            <button type="submit"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-input font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
+              style="background:#102c26;color:#f7e7ce;min-width:160px">
+              Continue to Step 2
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleABA(cb) {
+      document.getElementById('aba-timing').classList.toggle('hidden', !cb.checked);
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Step 2 — Pick &amp; Drop Authorization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#102c26', 'primary-fg': '#f7e7ce', secondary: '#f7e7ce', border: '#d4c4aa', muted: '#f4f5f5', 'muted-fg': '#5a7a72' }, fontFamily: { display: ['"Poppins"', 'sans-serif'], body: ['"Inter"', 'sans-serif'] }, borderRadius: { card: '12px', input: '8px' }, boxShadow: { card: '0 4px 24px rgba(16,44,38,0.10)' } } } }
+  </script>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f7f7f5;
+    }
+
+    .font-display {
+      font-family: "Poppins", sans-serif;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .anim {
+      animation: fadeUp .4s ease forwards;
+    }
+
+    .field-label {
+      display: block;
+      font-size: .875rem;
+      font-weight: 500;
+      color: #102c26;
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      display: block;
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid #d4c4aa;
+      border-radius: 8px;
+      background: #fff;
+      font-size: .875rem;
+      color: #102c26;
+      outline: none;
+      transition: all .2s;
+      font-family: "Inter", sans-serif;
+    }
+
+    .field-input:focus {
+      border-color: #102c26;
+      box-shadow: 0 0 0 3px rgba(16, 44, 38, 0.1);
+    }
+
+    .field-input::placeholder {
+      color: #5a7a72;
+    }
+
+    .section-heading {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #102c26;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 196, 170, 0.5);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .person-card {
+      background: #fff;
+      border: 1px solid #d4c4aa;
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(16, 44, 38, 0.06);
+    }
+
+    .person-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+    }
+
+    .person-card.primary::before {
+      background: #102c26;
+    }
+
+    .person-card.secondary::before {
+      background: rgba(90, 122, 114, 0.35);
+    }
+
+    .sig-pad {
+      border: 2px dashed #d4c4aa;
+      border-radius: 8px;
+      height: 128px;
+      background: rgba(244, 245, 245, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: crosshair;
+      transition: background .2s;
+      position: relative;
+    }
+
+    .sig-pad:hover {
+      background: rgba(244, 245, 245, 0.8);
+    }
+
+    .sig-pad::after {
+      content: '';
+      position: absolute;
+      bottom: 10px;
+      left: 20px;
+      right: 20px;
+      border-bottom: 1px solid rgba(212, 196, 170, 0.5);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white border-b shadow-sm"
+    style="border-color:#d4c4aa;box-shadow:0 1px 8px rgba(16,44,38,0.07)">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center"
+          style="background:#f4f5f5;border:1px solid #d4c4aa">
+          <img src="assets/cambridge-logo.jpg" alt="Logo">
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-display font-bold text-sm text-primary">Cambridgeshire</div>
+          <div class="text-xs text-muted-fg">Enrollment Portal</div>
+        </div>
+      </a>
+      <a href="mailto:support@cambridgeshire.edu"
+        class="text-sm font-medium text-primary hover:underline underline-offset-4">Contact Support</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-24">
+
+    <!-- Step Progress — step 2 active, step 1 done -->
+    <div class="mb-10 anim">
+      <div class="relative flex items-start justify-between py-2">
+        <div class="absolute hidden sm:block"
+          style="top:20px;left:40px;right:40px;height:2px;background:#d4c4aa;z-index:0">
+          <div style="height:100%;background:#102c26;width:33.3%"></div>
+        </div>
+        <!-- S1 done -->
+        <div class="flex flex-col items-center gap-2 z-10 sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold"
+            style="border-color:#102c26;background:#102c26;color:#f7e7ce">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <span
+            class="text-xs font-medium text-center hidden sm:block max-w-[80px] leading-tight text-muted-fg">Guardian
+            &amp; Student</span>
+        </div>
+        <!-- S2 active -->
+        <div class="flex flex-col items-center gap-2 z-10 sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold"
+            style="border-color:#102c26;background:#102c26;color:#f7e7ce">2</div>
+          <span class="text-xs font-medium text-center hidden sm:block max-w-[80px] leading-tight"
+            style="color:#102c26">Pick &amp; Drop Auth</span>
+        </div>
+        <!-- S3 -->
+        <div class="flex flex-col items-center gap-2 z-10 sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold"
+            style="border-color:#d4c4aa;background:#fff;color:#5a7a72">3</div>
+          <span class="text-xs font-medium text-center hidden sm:block max-w-[80px] leading-tight text-muted-fg">Medical
+            History</span>
+        </div>
+        <!-- S4 -->
+        <div class="flex flex-col items-center gap-2 z-10 sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold"
+            style="border-color:#d4c4aa;background:#fff;color:#5a7a72">4</div>
+          <span class="text-xs font-medium text-center hidden sm:block max-w-[80px] leading-tight text-muted-fg">ABA
+            Assessment</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-card shadow-card anim" style="border:1px solid #d4c4aa">
+      <div class="p-6 sm:p-8 space-y-8">
+
+        <!-- Header -->
+        <div class="pb-6 border-b space-y-3" style="border-color:#d4c4aa">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-lg" style="background:rgba(16,44,38,0.08)">
+              <svg class="w-6 h-6" style="color:#102c26" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h2 class="font-display font-bold text-2xl text-primary">Pick &amp; Drop Authorization</h2>
+          </div>
+          <!-- Alert -->
+          <div class="flex items-start gap-3 p-4 rounded-xl"
+            style="background:rgba(247,231,206,0.3);border:1px solid #d4c4aa">
+            <svg class="w-5 h-5 mt-0.5 shrink-0" style="color:#102c26" fill="none" stroke="currentColor"
+              stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <p class="text-sm text-primary leading-relaxed">For your child's safety, please list the individuals
+              authorized to pick up your child from the preschool. <strong class="font-medium">A valid ID must be
+                presented to our staff upon pickup.</strong></p>
+          </div>
+        </div>
+
+        <form onsubmit="event.preventDefault();window.location.href='register-3.html'" class="space-y-10">
+
+          <!-- Person 1 -->
+          <div class="space-y-4">
+            <div class="section-heading">
+              Primary Authorized Person
+              <span class="text-xs font-normal px-2 py-1 rounded-full"
+                style="background:rgba(16,44,38,0.08);color:#102c26">Required</span>
+            </div>
+            <div class="person-card primary">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div><label class="field-label">Full Name <span style="color:#c0392b">*</span></label><input type="text"
+                    placeholder="e.g. Maria Clara" required class="field-input" /></div>
+                <div><label class="field-label">Relationship to Student <span
+                      style="color:#c0392b">*</span></label><input type="text" placeholder="e.g. Grandmother" required
+                    class="field-input" /></div>
+                <div><label class="field-label">Contact Number <span style="color:#c0392b">*</span></label><input
+                    type="tel" placeholder="+63 900 000 0000" required class="field-input" /></div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="field-label">ID Type</label><input type="text" placeholder="Driver's License"
+                      class="field-input" /></div>
+                  <div><label class="field-label">ID Number</label><input type="text" placeholder="DL-12345"
+                      class="field-input" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Person 2 -->
+          <div class="space-y-4">
+            <div class="section-heading">
+              Secondary Authorized Person
+              <span class="text-xs font-normal px-2 py-1 rounded-full"
+                style="background:#f4f5f5;color:#5a7a72">Optional</span>
+            </div>
+            <div class="person-card secondary">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div><label class="field-label">Full Name</label><input type="text" placeholder="e.g. Juan dela Cruz"
+                    class="field-input" /></div>
+                <div><label class="field-label">Relationship to Student</label><input type="text"
+                    placeholder="e.g. Uncle" class="field-input" /></div>
+                <div><label class="field-label">Contact Number</label><input type="tel" placeholder="+63 900 000 0000"
+                    class="field-input" /></div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="field-label">ID Type</label><input type="text" placeholder="Passport"
+                      class="field-input" /></div>
+                  <div><label class="field-label">ID Number</label><input type="text" placeholder="P-98765"
+                      class="field-input" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Consent & Signature -->
+          <div class="space-y-4 pt-2">
+            <div class="section-heading">Parent / Guardian Consent</div>
+            <p class="text-sm text-muted-fg -mt-2">By signing below, I authorize the individuals listed above to pick up
+              my child. I understand the preschool's policy regarding ID verification.</p>
+            <div>
+              <label class="field-label">Sign Here</label>
+              <div class="sig-pad">
+                <svg class="w-6 h-6" style="color:#5a7a72;opacity:.5" fill="none" stroke="currentColor"
+                  stroke-width="1.5" viewBox="0 0 24 24">
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                </svg>
+                <span class="text-xs font-medium" style="color:#5a7a72">Draw signature here</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8 border-t"
+            style="border-color:#d4c4aa">
+            <button type="button" onclick="window.location.href='register-1.html'"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-input font-medium text-sm border-2 hover:opacity-80 active:scale-[0.98] transition-all"
+              style="border-color:#102c26;color:#102c26;min-width:130px">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+              </svg>
+              Back
+            </button>
+            <button type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-input font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all"
+              style="background:#102c26;color:#f7e7ce;min-width:160px">
+              Continue to Step 3
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

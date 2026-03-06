@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Step 4 — ABA Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#102c26', 'primary-fg': '#f7e7ce', secondary: '#f7e7ce', border: '#d4c4aa', muted: '#f4f5f5', 'muted-fg': '#5a7a72', destructive: '#c0392b' }, fontFamily: { display: ['"Poppins"', 'sans-serif'], body: ['"Inter"', 'sans-serif'] }, borderRadius: { card: '12px', input: '8px' }, boxShadow: { card: '0 4px 24px rgba(16,44,38,0.10)' } } } }</script>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f7f7f5;
+    }
+
+    .font-display {
+      font-family: "Poppins", sans-serif;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .anim {
+      animation: fadeUp .4s ease forwards;
+    }
+
+    .field-label {
+      display: block;
+      font-size: .875rem;
+      font-weight: 500;
+      color: #102c26;
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      display: block;
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid #d4c4aa;
+      border-radius: 8px;
+      background: #fff;
+      font-size: .875rem;
+      color: #102c26;
+      outline: none;
+      transition: all .2s;
+      font-family: "Inter", sans-serif;
+    }
+
+    .field-input:focus {
+      border-color: #102c26;
+      box-shadow: 0 0 0 3px rgba(16, 44, 38, 0.1);
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: #5a7a72;
+    }
+
+    .field-textarea {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d4c4aa;
+      border-radius: 8px;
+      background: #fff;
+      font-size: .875rem;
+      color: #102c26;
+      outline: none;
+      resize: vertical;
+      font-family: "Inter", sans-serif;
+      transition: all .2s;
+    }
+
+    .field-textarea:focus {
+      border-color: #102c26;
+      box-shadow: 0 0 0 3px rgba(16, 44, 38, 0.1);
+    }
+
+    .section-heading {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #102c26;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 196, 170, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .toggle-row {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(212, 196, 170, 0.4);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .yn-group {
+      display: flex;
+      background: #f4f5f5;
+      border-radius: 8px;
+      padding: 4px;
+      gap: 3px;
+    }
+
+    .yn-btn {
+      padding: 5px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5a7a72;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: "Inter", sans-serif;
+    }
+
+    .yn-btn.active {
+      background: #fff;
+      color: #102c26;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+    }
+
+    .yn-detail {
+      margin-top: 10px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(16, 44, 38, 0.2);
+      display: none;
+    }
+
+    .yn-detail.show {
+      display: block;
+    }
+
+    .yn-textarea {
+      width: 100%;
+      min-height: 60px;
+      padding: 10px 14px;
+      border: 1px solid #d4c4aa;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: "Inter", sans-serif;
+      resize: vertical;
+      outline: none;
+      color: #102c26;
+    }
+
+    .yn-textarea:focus {
+      border-color: #102c26;
+    }
+
+    .sig-pad {
+      border: 2px dashed #d4c4aa;
+      border-radius: 8px;
+      height: 120px;
+      background: rgba(244, 245, 245, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: crosshair;
+      transition: background .2s;
+      position: relative;
+    }
+
+    .sig-pad:hover {
+      background: rgba(244, 245, 245, 0.8);
+    }
+
+    .sig-pad::after {
+      content: '';
+      position: absolute;
+      bottom: 10px;
+      left: 20px;
+      right: 20px;
+      border-bottom: 1px solid rgba(212, 196, 170, 0.5);
+    }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #5a7a72;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin: 18px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(212, 196, 170, 0.3);
+    }
+
+    .upload-zone {
+      border: 2px dashed rgba(16, 44, 38, 0.25);
+      border-radius: 8px;
+      padding: 32px;
+      background: rgba(16, 44, 38, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .upload-zone:hover {
+      background: rgba(16, 44, 38, 0.06);
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(16, 44, 38, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white border-b"
+    style="border-color:#d4c4aa;box-shadow:0 1px 8px rgba(16,44,38,0.07)">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center"
+          style="background:#f4f5f5;border:1px solid #d4c4aa">
+          <img src="assets/cambridge-logo.jpg" alt="Logo">
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-display font-bold text-sm text-primary">Cambridgeshire</div>
+          <div class="text-xs text-muted-fg">Enrollment Portal</div>
+        </div>
+      </a>
+      <a href="mailto:support@cambridgeshire.edu"
+        class="text-sm font-medium text-primary hover:underline underline-offset-4">Contact Support</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-24">
+
+    <!-- Step Progress — step 4 active, 1-3 done -->
+    <div class="mb-10 anim">
+      <div class="relative flex items-start justify-between py-2">
+        <div class="absolute hidden sm:block"
+          style="top:20px;left:40px;right:40px;height:2px;background:#d4c4aa;z-index:0">
+          <div style="height:100%;background:#102c26;width:100%"></div>
+        </div>
+        <div class="flex flex-col items-center gap-2 z-10 sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs"
+            style="border-color:#102c26;background:#102c26;color:#f7e7ce"><svg class="w-4 h-4" fill="none"
+              stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg></div>
+          <span
+            class="text-xs font-medium hidden sm:block max-w-[80px] text-center leading-tight text-muted-fg">Guardian
+            &amp; Student</span>
+        </div>
+        <div class="flex flex-col items-center gap-2 z-10 sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs"
+            style="border-color:#102c26;background:#102c26;color:#f7e7ce"><svg class="w-4 h-4" fill="none"
+              stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg></div>
+          <span class="text-xs font-medium hidden sm:block max-w-[80px] text-center leading-tight text-muted-fg">Pick
+            &amp; Drop Auth</span>
+        </div>
+        <div class="flex flex-col items-center gap-2 z-10 sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs"
+            style="border-color:#102c26;background:#102c26;color:#f7e7ce"><svg class="w-4 h-4" fill="none"
+              stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg></div>
+          <span class="text-xs font-medium hidden sm:block max-w-[80px] text-center leading-tight text-muted-fg">Medical
+            History</span>
+        </div>
+        <div class="flex flex-col items-center gap-2 z-10 sm:px-2">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold"
+            style="border-color:#102c26;background:#102c26;color:#f7e7ce">4</div>
+          <span class="text-xs font-medium hidden sm:block max-w-[80px] text-center leading-tight"
+            style="color:#102c26">ABA Assessment</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-card shadow-card anim" style="border:1px solid #d4c4aa">
+      <div class="p-6 sm:p-8 space-y-8">
+
+        <!-- Card Header -->
+        <div class="pb-6 border-b space-y-4" style="border-color:#d4c4aa">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-lg" style="background:rgba(16,44,38,0.08)">
+              <svg class="w-6 h-6" style="color:#102c26" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path d="M12 2a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5Z" />
+                <path d="M2 21a10 10 0 0 1 20 0" />
+              </svg>
+            </div>
+            <h2 class="font-display font-bold text-2xl text-primary">ABA Therapy Initial Assessment</h2>
+          </div>
+          <!-- Patient bar -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl"
+            style="background:rgba(244,245,245,0.6);border:1px solid #d4c4aa">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm"
+                style="background:#102c26;color:#f7e7ce">JD</div>
+              <div>
+                <p class="text-sm font-semibold text-primary">John Doe Jr.</p>
+                <p class="text-xs text-muted-fg">Age 4 · Pre-K · ABA Applicant</p>
+              </div>
+            </div>
+            <span class="text-xs font-medium px-3 py-1 rounded-full"
+              style="background:#f7e7ce;color:#102c26;border:1px solid #d4c4aa">Confidential Record</span>
+          </div>
+        </div>
+
+        <form onsubmit="event.preventDefault();window.location.href='success.html'" class="space-y-10">
+
+          <!-- Required Documents -->
+          <div>
+            <div class="section-heading flex items-center gap-2">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path
+                  d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+              </svg>
+              Required Documents
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+              <div><label class="field-label">DevPed Doctor</label><input type="text" placeholder="Dr. Name"
+                  class="field-input" /></div>
+              <div><label class="field-label">Diagnosis</label><input type="text" placeholder="e.g. ASD Level 2"
+                  class="field-input" /></div>
+            </div>
+            <div>
+              <label class="field-label">Attach Developmental Pediatrician Assessment</label>
+              <div class="upload-zone">
+                <div class="upload-icon">
+                  <svg class="w-6 h-6" style="color:#102c26" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <polyline points="16 16 12 12 8 16" />
+                    <line x1="12" y1="12" x2="12" y2="21" />
+                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+                  </svg>
+                </div>
+                <p class="text-sm font-medium" style="color:#102c26">Click to upload or drag and drop</p>
+                <p class="text-xs text-muted-fg">PDF, DOC, DOCX up to 10MB</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Behaviors -->
+          <div>
+            <div class="section-heading">Current Intervention &amp; Target Behaviors</div>
+            <div class="space-y-5">
+              <div><label class="field-label">Present Intervention</label><textarea rows="2" class="field-textarea"
+                  placeholder="Current therapy programs or interventions the child is receiving"></textarea></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div><label class="field-label">Target Behavior 1</label><input type="text"
+                    placeholder="e.g. Tantrum / Elopement" class="field-input" /></div>
+                <div><label class="field-label">Target Behavior 2</label><input type="text"
+                    placeholder="e.g. Self-Injurious Behavior" class="field-input" /></div>
+                <div><label class="field-label">Frequency of Behavior 1</label><input type="text"
+                    placeholder="e.g. 5–10x daily" class="field-input" /></div>
+                <div><label class="field-label">Frequency of Behavior 2</label><input type="text"
+                    placeholder="e.g. 2–3x weekly" class="field-input" /></div>
+                <div><label class="field-label">Antecedent Triggers 1</label><input type="text"
+                    placeholder="e.g. Transition between activities" class="field-input" /></div>
+                <div><label class="field-label">Antecedent Triggers 2</label><input type="text"
+                    placeholder="e.g. Denied preferred item" class="field-input" /></div>
+              </div>
+              <div><label class="field-label">Consequence / Behavior Analysis</label><textarea rows="2"
+                  class="field-textarea" placeholder="What happens after the target behavior occurs?"></textarea></div>
+            </div>
+          </div>
+
+          <!-- Skills Assessment -->
+          <div>
+            <div class="section-heading flex items-center gap-2">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              Current Skills Baseline
+            </div>
+            <div class="bg-white rounded-xl p-4"
+              style="border:1px solid #d4c4aa;box-shadow:0 1px 6px rgba(16,44,38,0.06)">
+              <div class="group-label">Communication Skills</div>
+              <div class="toggle-row">
+                <div class="flex items-center justify-between gap-4"><span
+                    class="text-sm font-medium text-primary flex-1">Receptive — Follows 1-step verbal directions</span>
+                  <div class="yn-group"><button type="button" class="yn-btn"
+                      onclick="setYN(this,'yes')">Yes</button><button type="button" class="yn-btn"
+                      onclick="setYN(this,'no')">No</button></div>
+                </div>
+                <div class="yn-detail"><textarea class="yn-textarea"
+                    placeholder="Describe level of prompting needed"></textarea></div>
+              </div>
+              <div class="toggle-row">
+                <div class="flex items-center justify-between gap-4"><span
+                    class="text-sm font-medium text-primary flex-1">Expressive — Uses words/phrases to
+                    communicate</span>
+                  <div class="yn-group"><button type="button" class="yn-btn"
+                      onclick="setYN(this,'yes')">Yes</button><button type="button" class="yn-btn"
+                      onclick="setYN(this,'no')">No</button></div>
+                </div>
+                <div class="yn-detail"><textarea class="yn-textarea"
+                    placeholder="Describe current communication level"></textarea></div>
+              </div>
+              <div class="group-label">Social Skills</div>
+              <div class="toggle-row">
+                <div class="flex items-center justify-between gap-4"><span
+                    class="text-sm font-medium text-primary flex-1">Peer Interaction — Engages in parallel play</span>
+                  <div class="yn-group"><button type="button" class="yn-btn"
+                      onclick="setYN(this,'yes')">Yes</button><button type="button" class="yn-btn"
+                      onclick="setYN(this,'no')">No</button></div>
+                </div>
+                <div class="yn-detail"><textarea class="yn-textarea"
+                    placeholder="Note frequency and type of interaction"></textarea></div>
+              </div>
+              <div class="toggle-row">
+                <div class="flex items-center justify-between gap-4"><span
+                    class="text-sm font-medium text-primary flex-1">Adult Interaction — Responds to adult-initiated
+                    activities</span>
+                  <div class="yn-group"><button type="button" class="yn-btn"
+                      onclick="setYN(this,'yes')">Yes</button><button type="button" class="yn-btn"
+                      onclick="setYN(this,'no')">No</button></div>
+                </div>
+                <div class="yn-detail"><textarea class="yn-textarea"
+                    placeholder="Describe level of engagement"></textarea></div>
+              </div>
+              <div class="group-label">Self-Help Skills</div>
+              <div class="toggle-row">
+                <div class="flex items-center justify-between gap-4"><span
+                    class="text-sm font-medium text-primary flex-1">Dressing — Dresses / undresses independently</span>
+                  <div class="yn-group"><button type="button" class="yn-btn"
+                      onclick="setYN(this,'yes')">Yes</button><button type="button" class="yn-btn"
+                      onclick="setYN(this,'no')">No</button></div>
+                </div>
+                <div class="yn-detail"><textarea class="yn-textarea"
+                    placeholder="Describe specific challenges"></textarea></div>
+              </div>
+              <div class="toggle-row">
+                <div class="flex items-center justify-between gap-4"><span
+                    class="text-sm font-medium text-primary flex-1">Self-Help — Uses utensil independently</span>
+                  <div class="yn-group"><button type="button" class="yn-btn"
+                      onclick="setYN(this,'yes')">Yes</button><button type="button" class="yn-btn"
+                      onclick="setYN(this,'no')">No</button></div>
+                </div>
+                <div class="yn-detail"><textarea class="yn-textarea"
+                    placeholder="Describe eating challenges"></textarea></div>
+              </div>
+              <div class="group-label">Cognitive Skills</div>
+              <div class="toggle-row">
+                <div class="flex items-center justify-between gap-4"><span
+                    class="text-sm font-medium text-primary flex-1">Cognitive — Matches identical objects</span>
+                  <div class="yn-group"><button type="button" class="yn-btn"
+                      onclick="setYN(this,'yes')">Yes</button><button type="button" class="yn-btn"
+                      onclick="setYN(this,'no')">No</button></div>
+                </div>
+                <div class="yn-detail"><textarea class="yn-textarea"
+                    placeholder="Note field size (e.g., out of 3)"></textarea></div>
+              </div>
+              <div class="group-label">Motor Skills</div>
+              <div class="toggle-row">
+                <div class="flex items-center justify-between gap-4"><span
+                    class="text-sm font-medium text-primary flex-1">Motor — Navigates stairs with alternating
+                    feet</span>
+                  <div class="yn-group"><button type="button" class="yn-btn"
+                      onclick="setYN(this,'yes')">Yes</button><button type="button" class="yn-btn"
+                      onclick="setYN(this,'no')">No</button></div>
+                </div>
+                <div class="yn-detail"><textarea class="yn-textarea" placeholder="Note gross motor delays"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Functional Behavior Observation -->
+          <div>
+            <div class="section-heading">Functional Behavior Observation</div>
+            <div class="space-y-5">
+              <div><label class="field-label">Target Behaviors for Reduction</label><textarea rows="4"
+                  class="field-textarea"
+                  placeholder="Describe specific maladaptive behaviors (e.g., elopement, tantrums), frequency, and suspected function (escape, attention, tangible, sensory)."></textarea>
+              </div>
+              <div><label class="field-label">Current Replacement Behaviors</label><textarea rows="3"
+                  class="field-textarea"
+                  placeholder="What does the child currently do instead of the target behavior?"></textarea></div>
+            </div>
+          </div>
+
+          <!-- Proposed Intervention -->
+          <div>
+            <div class="section-heading flex items-center gap-2">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              Proposed Intervention
+            </div>
+            <div class="space-y-5">
+              <div><label class="field-label">Short-Term Therapy Goals (3 Months)</label><textarea rows="4"
+                  class="field-textarea" placeholder="List 3–5 specific, measurable goals."></textarea></div>
+              <div><label class="field-label">Recommended Intervention Strategies</label><textarea rows="3"
+                  class="field-textarea" placeholder="e.g., DTT, NET, Visual Schedules, Token Economy"></textarea></div>
+              <div>
+                <label class="field-label">Summary &amp; Initial Recommendation</label>
+                <textarea rows="5" class="field-textarea"
+                  placeholder="Provide a brief summary of the child's readiness for center-based ABA therapy and suggested hours per week."
+                  style="background:rgba(16,44,38,0.03);border-color:rgba(16,44,38,0.25)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clinician Sign-off -->
+          <div class="pt-2">
+            <div class="section-heading">Clinician Sign-off</div>
+            <div class="sm:w-1/2">
+              <label class="field-label">Assessed By (BCBA or Lead Therapist)</label>
+              <div class="sig-pad">
+                <svg class="w-5 h-5" style="color:#5a7a72;opacity:.5" fill="none" stroke="currentColor"
+                  stroke-width="1.5" viewBox="0 0 24 24">
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                </svg>
+                <span class="text-xs font-medium" style="color:#5a7a72">Draw signature here</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8 border-t"
+            style="border-color:#d4c4aa">
+            <button type="button" onclick="window.location.href='register-3.html'"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-input font-medium text-sm border-2 hover:opacity-80 transition-all"
+              style="border-color:#102c26;color:#102c26;min-width:130px">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+              </svg>
+              Back
+            </button>
+            <button type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-input font-semibold text-sm hover:opacity-90 active:scale-[0.98] transition-all"
+              style="background:#102c26;color:#f7e7ce;min-width:220px;box-shadow:0 6px 20px rgba(16,44,38,0.22)">
+              Submit Complete Enrollment
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function setYN(btn, val) {
+      const group = btn.closest('.yn-group');
+      group.querySelectorAll('.yn-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const row = btn.closest('.toggle-row');
+      if (row) {
+        const detail = row.querySelector('.yn-detail');
+        if (detail) detail.classList.toggle('show', val === 'yes');
+      }
+    }
+  </script>
+</body>
+
+</html>

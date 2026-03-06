@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cambridgeshire Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   '#102c26',
+            secondary: '#f7e7ce',
+            accent:    '#c8a96e',
+            surface:   '#ffffff',
+            surfaceAlt:'#f5f0e8',
+            muted:     '#5a7a72',
+            border:    '#d4c4aa',
+            success:   '#2d6a4f',
+            warning:   '#e9c46a',
+            danger:    '#c0392b',
+          },
+          fontFamily: {
+            poppins: ['Poppins','sans-serif'],
+            inter:   ['Inter','sans-serif'],
+          },
+          borderRadius: { card:'12px', input:'8px', badge:'6px' },
+          boxShadow: { card:'0 4px 24px rgba(16,44,38,0.10)' },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f5f0e8; color: #102c26; }
+    .text-h2  { font-family:'Poppins',sans-serif; font-weight:700; font-size:30px; line-height:1.3; }
+    .text-h3  { font-family:'Poppins',sans-serif; font-weight:600; font-size:22px; line-height:1.4; }
+    .text-h4  { font-family:'Poppins',sans-serif; font-weight:600; font-size:17px; line-height:1.4; }
+    .text-body{ font-family:'Inter',sans-serif;   font-weight:400; font-size:15px; line-height:1.6; }
+    .text-sm2 { font-family:'Inter',sans-serif;   font-weight:400; font-size:13px; line-height:1.5; }
+    .text-lbl { font-family:'Inter',sans-serif;   font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:1.5px; }
+    ::-webkit-scrollbar { width:6px; height:6px; }
+    ::-webkit-scrollbar-track { background:#f5f0e8; }
+    ::-webkit-scrollbar-thumb { background:#d4c4aa; border-radius:99px; }
+    ::-webkit-scrollbar-thumb:hover { background:#c8a96e; }
+    .nav-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:8px; font-size:15px; font-weight:500; color:rgba(247,231,206,0.7); cursor:pointer; transition:all 0.18s; text-decoration:none; }
+    .nav-item:hover { background:rgba(255,255,255,0.06); color:#fff; }
+    .nav-item.active { background:#f7e7ce; color:#102c26; }
+    .nav-item svg { width:20px; height:20px; flex-shrink:0; }
+    .card { background:#fff; border:1px solid #d4c4aa; border-radius:12px; box-shadow:0 4px 24px rgba(16,44,38,0.10); overflow:hidden; }
+    .card-stat { background:#fff; border:1px solid #d4c4aa; border-top:3px solid #c8a96e; border-radius:12px; box-shadow:0 4px 24px rgba(16,44,38,0.10); overflow:hidden; }
+    .badge { display:inline-flex; align-items:center; justify-content:center; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; }
+    .badge-pending  { background:rgba(233,196,106,0.2); color:#9c7d24; }
+    .badge-active   { background:rgba(45,106,79,0.15);  color:#2d6a4f; }
+    .badge-rejected { background:rgba(192,57,43,0.15);  color:#c0392b; }
+    .badge-completed{ background:rgba(32,178,170,0.15); color:#0f6b66; }
+    .badge-draft    { background:rgba(233,196,106,0.2); color:#9c7d24; }
+    .badge-released { background:rgba(45,106,79,0.15);  color:#2d6a4f; }
+    .badge-info     { background:rgba(37,99,235,0.12);  color:#1d4ed8; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:8px; padding:8px 16px; font-size:14px; font-weight:500; font-family:'Inter',sans-serif; cursor:pointer; border:none; transition:all 0.18s; white-space:nowrap; }
+    .btn:disabled { opacity:0.5; cursor:not-allowed; }
+    .btn-primary   { background:#102c26; color:#f7e7ce; }
+    .btn-primary:hover { background:#1a3d35; }
+    .btn-secondary { background:#f7e7ce; color:#102c26; }
+    .btn-secondary:hover { background:#e8d7ba; }
+    .btn-ghost     { background:transparent; border:1.5px solid #102c26; color:#102c26; }
+    .btn-ghost:hover { background:rgba(16,44,38,0.05); }
+    .btn-ghost-sm  { background:transparent; border:1.5px solid #d4c4aa; color:#5a7a72; font-size:12px; padding:4px 10px; border-radius:6px; }
+    .btn-ghost-sm:hover { border-color:#102c26; color:#102c26; }
+    .btn-danger-sm { background:transparent; border:1.5px solid #c0392b; color:#c0392b; font-size:12px; padding:4px 10px; border-radius:6px; }
+    .btn-success-sm{ background:transparent; border:1.5px solid #2d6a4f; color:#2d6a4f; font-size:12px; padding:4px 10px; border-radius:6px; }
+    .btn-sm        { padding:5px 12px; font-size:12px; }
+    .btn-xs        { padding:4px 10px; font-size:11px; }
+    .input { display:flex; height:40px; width:100%; border-radius:8px; border:1px solid #d4c4aa; background:#fff; padding:0 12px; font-size:15px; font-family:'Inter',sans-serif; color:#102c26; outline:none; transition:border-color 0.2s, box-shadow 0.2s; }
+    .input:focus { border-color:#102c26; box-shadow:0 0 0 3px rgba(16,44,38,0.08); }
+    .input::placeholder { color:#5a7a72; }
+    .input:disabled { background:#f5f0e8; opacity:0.6; cursor:not-allowed; }
+    .textarea { width:100%; border-radius:8px; border:1px solid #d4c4aa; background:#fff; padding:10px 12px; font-size:15px; font-family:'Inter',sans-serif; color:#102c26; outline:none; resize:vertical; transition:border-color 0.2s; }
+    .textarea:focus { border-color:#102c26; box-shadow:0 0 0 3px rgba(16,44,38,0.08); }
+    .select { display:flex; height:40px; width:100%; border-radius:8px; border:1px solid #d4c4aa; background:#fff; padding:0 12px; font-size:15px; font-family:'Inter',sans-serif; color:#102c26; outline:none; cursor:pointer; }
+    .select:focus { border-color:#102c26; box-shadow:0 0 0 3px rgba(16,44,38,0.08); }
+    .tbl-header th { background:#f5f0e8; padding:14px 20px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color:#5a7a72; border-bottom:1px solid #d4c4aa; }
+    .tbl-row td { padding:14px 20px; font-size:14px; border-bottom:1px solid #f0e8dc; color:#102c26; }
+    .tbl-row:hover td { background:#faf7f2; }
+    .tbl-row:last-child td { border-bottom:none; }
+    .modal-overlay { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; background:rgba(16,44,38,0.7); backdrop-filter:blur(4px); padding:16px; overflow-y:auto; }
+    .modal-box { background:#fff; border-radius:12px; box-shadow:0 20px 60px rgba(16,44,38,0.25); width:100%; position:relative; max-height:90vh; display:flex; flex-direction:column; }
+    .modal-sm  { max-width:480px; }
+    .modal-md  { max-width:560px; }
+    .modal-lg  { max-width:720px; }
+    .toggle { position:relative; display:inline-block; width:44px; height:24px; }
+    .toggle input { opacity:0; width:0; height:0; }
+    .toggle-slider { position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#d4c4aa; transition:.3s; border-radius:24px; }
+    .toggle-slider:before { position:absolute; content:""; height:18px; width:18px; left:3px; bottom:3px; background:white; transition:.3s; border-radius:50%; }
+    input:checked + .toggle-slider { background:#2d6a4f; }
+    input:checked + .toggle-slider:before { transform:translateX(20px); }
+    .tab-btn { padding:8px 16px; font-size:13px; font-weight:500; border:none; background:transparent; cursor:pointer; border-bottom:2px solid transparent; color:#5a7a72; transition:all 0.18s; }
+    .tab-btn.active { border-bottom-color:#c8a96e; color:#102c26; }
+    .tab-btn:hover:not(.active) { color:#102c26; }
+    .cal-day { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:13px; cursor:pointer; transition:background 0.15s; }
+    .cal-day:hover { background:#f5f0e8; }
+    .cal-day.today { background:#102c26; color:#fff; font-weight:700; }
+    .cal-day.has-event { background:#f7e7ce; color:#102c26; font-weight:600; }
+    .settings-nav-btn { width:100%; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:8px; font-size:14px; font-weight:500; cursor:pointer; border:none; transition:all 0.18s; color:#5a7a72; background:transparent; }
+    .settings-nav-btn:hover { background:#f5f0e8; }
+    .settings-nav-btn.active { background:#f7e7ce; color:#102c26; }
+    .page { display:none; }
+    .page.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    .fade-in { animation: fadeIn 0.25s ease both; }
+    .avatar { width:36px; height:36px; border-radius:50%; background:#f7e7ce; display:flex; align-items:center; justify-content:center; color:#102c26; font-weight:700; font-size:14px; flex-shrink:0; overflow:hidden; }
+    .section-header-bar { border-left:4px solid #c8a96e; padding-left:12px; }
+    input[type=checkbox] { accent-color:#102c26; }
+    @media (max-width: 768px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #sidebar-overlay { display: block; }
+    }
+    #sidebar-overlay { display: none; position:fixed; inset:0; background:rgba(16,44,38,0.5); z-index:49; backdrop-filter:blur(2px); }
+    .service-card { border:2px solid #d4c4aa; border-radius:12px; padding:20px; cursor:pointer; transition:all 0.2s; }
+    .service-card:hover { border-color:#c8a96e; box-shadow:0 4px 16px rgba(16,44,38,0.12); }
+    .service-card.selected { border-color:#102c26; background:#f5f0e8; }
+    .log-row { display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid #f0e8dc; }
+    .log-row:last-child { border-bottom:none; }
+    .log-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+    .notification-dot { position:absolute; top:0; right:0; width:8px; height:8px; border-radius:50%; background:#c0392b; border:2px solid #fff; }
+
+
+  </style>
+</head>
+<body class="h-screen overflow-hidden">
+
+<div class="flex h-screen overflow-hidden">
+  <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-50 w-64 flex flex-col bg-primary transition-transform duration-300">
+    <div class="flex h-20 items-center px-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+          <span style="font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;color:#102c26"><img src="assets/cambridge-logo.jpg" alt=""></span>
+        </div>
+        <div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:#fff;line-height:1.2">Cambridgeshire</div>
+          <div class="text-sm2" style="color:rgba(247,231,206,0.7);font-size:11px">Admin Portal</div>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-1">
+      <a class="nav-item active" onclick="showPage('dashboard',this)">
+        <i data-lucide="layout-dashboard"></i> Dashboard
+      </a>
+      <div class="text-lbl px-3 pt-3 pb-1" style="color:rgba(247,231,206,0.4);font-size:10px">Services</div>
+      <a class="nav-item" onclick="showPage('services',this)">
+        <i data-lucide="clipboard-list"></i> Services
+      </a>
+      <div class="text-lbl px-3 pt-3 pb-1" style="color:rgba(247,231,206,0.4);font-size:10px">Students</div>
+      <a class="nav-item" onclick="showPage('enrollments',this)">
+        <i data-lucide="file-plus"></i> Enrollments
+      </a>
+      <a class="nav-item" onclick="showPage('students',this)">
+        <i data-lucide="users"></i> Students
+      </a>
+      <div class="text-lbl px-3 pt-3 pb-1" style="color:rgba(247,231,206,0.4);font-size:10px">Operations</div>
+      <a class="nav-item" onclick="showPage('appointments',this)">
+        <i data-lucide="calendar"></i> Appointments
+      </a>
+      <a class="nav-item" onclick="showPage('sessions',this)">
+        <i data-lucide="clock"></i> Therapy Sessions
+      </a>
+      <a class="nav-item" onclick="showPage('calendar',this)">
+        <i data-lucide="calendar-days"></i> School Calendar
+      </a>
+      <div class="text-lbl px-3 pt-3 pb-1" style="color:rgba(247,231,206,0.4);font-size:10px">Finance & Reports</div>
+      <a class="nav-item" onclick="showPage('payments',this)">
+        <i data-lucide="wallet"></i> Payments
+      </a>
+      <a class="nav-item" onclick="showPage('reports',this)">
+        <i data-lucide="file-text"></i> Progress Reports
+      </a>
+      <div class="text-lbl px-3 pt-3 pb-1" style="color:rgba(247,231,206,0.4);font-size:10px">System</div>
+      <a class="nav-item" onclick="showPage('activitylogs',this)">
+        <i data-lucide="activity"></i> Activity Logs
+      </a>
+      <a class="nav-item" onclick="showPage('settings',this)">
+        <i data-lucide="settings"></i> Settings
+      </a>
+    </nav>
+    <div class="border-t border-white/10 p-4">
+      <button class="nav-item w-full" style="color:rgba(247,231,206,0.7)" onclick="handleLogout()">
+        <i data-lucide="log-out"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN ─── -->
+  <div class="flex flex-1 flex-col overflow-hidden">
+    <header class="flex h-20 items-center justify-between bg-white px-6 shadow-sm z-40 flex-shrink-0" style="border-bottom:1px solid #d4c4aa">
+      <div class="flex items-center gap-4">
+        <button class="md:hidden text-muted" onclick="openSidebar()">
+          <i data-lucide="menu" style="width:24px;height:24px;color:#5a7a72"></i>
+        </button>
+        <div class="relative hidden md:block">
+          <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#5a7a72"></i>
+          <input type="text" placeholder="Search anything..." class="input" style="padding-left:40px;width:260px;background:#f5f0e8" />
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <button class="relative" style="color:#5a7a72" onclick="showPage('activitylogs',document.querySelector('[onclick*=activitylogs]'))">
+          <i data-lucide="bell" style="width:22px;height:22px"></i>
+          <span class="notification-dot"></span>
+        </button>
+        <div class="flex items-center gap-3 pl-5" style="border-left:1px solid #d4c4aa">
+          <div class="text-right">
+            <div style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:#102c26;line-height:1.2">Admin User</div>
+            <div class="text-lbl" style="color:#5a7a72">Administrator</div>
+          </div>
+          <div class="avatar">
+            <img src="assets/cambridge-logo.jpg" alt="Avatar" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"/>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-6 md:p-8">
+
+      <!-- ══════════════════ DASHBOARD ══════════════════ -->
+      <div id="page-dashboard" class="page active fade-in">
+        <div class="mb-6">
+          <h1 class="text-h2">Dashboard Overview</h1>
+          <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Welcome back, Admin. Here's what's happening today.</p>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 mb-6">
+          <div class="card-stat p-5" style="border-top-color:#c8a96e">
+            <div class="flex items-center justify-between">
+              <div><p class="text-lbl" style="color:#5a7a72">Total Enrollments</p><p class="text-h2 mt-2">142</p></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:#f7e7ce">
+                <i data-lucide="users" style="width:22px;height:22px;color:#102c26"></i>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 mt-3" style="color:#2d6a4f;font-size:12px;font-weight:500">
+              <i data-lucide="trending-up" style="width:14px;height:14px"></i><span>+12% from last month</span>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#2d6a4f">
+            <div class="flex items-center justify-between">
+              <div><p class="text-lbl" style="color:#5a7a72">Active Students</p><p class="text-h2 mt-2">128</p></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(45,106,79,0.1)">
+                <i data-lucide="user-check" style="width:22px;height:22px;color:#2d6a4f"></i>
+              </div>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#102c26">
+            <div class="flex items-center justify-between">
+              <div><p class="text-lbl" style="color:#5a7a72">Today's Appointments</p><p class="text-h2 mt-2">14</p></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(16,44,38,0.08)">
+                <i data-lucide="calendar" style="width:22px;height:22px;color:#102c26"></i>
+              </div>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#e9c46a">
+            <div class="flex items-center justify-between">
+              <div><p class="text-lbl" style="color:#5a7a72">Pending Payments</p><p class="text-h2 mt-2">8</p></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(233,196,106,0.18)">
+                <i data-lucide="dollar-sign" style="width:22px;height:22px;color:#9c7d24"></i>
+              </div>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#20b2aa">
+            <div class="flex items-center justify-between">
+              <div><p class="text-lbl" style="color:#5a7a72">Monthly Revenue</p><p class="text-h2 mt-2" style="font-size:26px">₱450k</p></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(32,178,170,0.1)">
+                <i data-lucide="trending-up" style="width:22px;height:22px;color:#0f6b66"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Breakdown Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="card p-5" style="border-left:4px solid #c8a96e">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-h4" style="font-size:15px">ABA Therapy</h4>
+                <p class="text-sm2" style="color:#5a7a72">Applied Behavior Analysis</p>
+              </div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:#f7e7ce">
+                <i data-lucide="brain" style="width:20px;height:20px;color:#c8a96e"></i>
+              </div>
+            </div>
+            <div class="flex gap-6 mt-2">
+              <div><p class="text-lbl" style="color:#5a7a72">Active Students</p><p style="font-size:22px;font-weight:700;font-family:'Poppins',sans-serif">84</p></div>
+              <div><p class="text-lbl" style="color:#5a7a72">Sessions This Month</p><p style="font-size:22px;font-weight:700;font-family:'Poppins',sans-serif">210</p></div>
+              <div><p class="text-lbl" style="color:#5a7a72">Revenue</p><p style="font-size:22px;font-weight:700;font-family:'Poppins',sans-serif">₱310k</p></div>
+            </div>
+          </div>
+          <div class="card p-5" style="border-left:4px solid #2d6a4f">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-h4" style="font-size:15px">Playgroup Class</h4>
+                <p class="text-sm2" style="color:#5a7a72">Early Childhood Education Program</p>
+              </div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(45,106,79,0.1)">
+                <i data-lucide="smile" style="width:20px;height:20px;color:#2d6a4f"></i>
+              </div>
+            </div>
+            <div class="flex gap-6 mt-2">
+              <div><p class="text-lbl" style="color:#5a7a72">Enrolled</p><p style="font-size:22px;font-weight:700;font-family:'Poppins',sans-serif">44</p></div>
+              <div><p class="text-lbl" style="color:#5a7a72">Activities This Month</p><p style="font-size:22px;font-weight:700;font-family:'Poppins',sans-serif">16</p></div>
+              <div><p class="text-lbl" style="color:#5a7a72">Revenue</p><p style="font-size:22px;font-weight:700;font-family:'Poppins',sans-serif">₱140k</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+          <div class="card col-span-1 lg:col-span-2 p-6">
+            <h3 class="text-h4 mb-5">Enrollment Chart</h3>
+            <div style="height:260px"><canvas id="enrollmentChart"></canvas></div>
+          </div>
+          <div class="card col-span-1 p-6">
+            <h3 class="text-h4 mb-5">Service Distribution</h3>
+            <div style="height:260px"><canvas id="programChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Recent Enrollments + Recent Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="card col-span-1 lg:col-span-2">
+            <div class="flex justify-between items-center p-5" style="border-bottom:1px solid #d4c4aa">
+              <h3 class="text-h4">Recent Enrollments</h3>
+              <button class="text-sm2 font-medium" style="color:#102c26" onclick="showPage('enrollments',document.querySelector('[onclick*=enrollments]'))">View All</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead><tr class="tbl-header"><th>ID</th><th>Student Name</th><th>Service</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr class="tbl-row"><td class="font-medium">EN-2025-001</td><td>Olivia Santos</td><td style="color:#5a7a72">ABA Therapy</td><td style="color:#5a7a72">Oct 12, 2025</td><td><span class="badge badge-pending">pending</span></td></tr>
+                  <tr class="tbl-row"><td class="font-medium">EN-2025-002</td><td>Mateo Reyes</td><td style="color:#5a7a72">ABA Therapy</td><td style="color:#5a7a72">Oct 11, 2025</td><td><span class="badge badge-active">active</span></td></tr>
+                  <tr class="tbl-row"><td class="font-medium">EN-2025-003</td><td>Sofia Cruz</td><td style="color:#5a7a72">Playgroup Class</td><td style="color:#5a7a72">Oct 10, 2025</td><td><span class="badge badge-completed">completed</span></td></tr>
+                  <tr class="tbl-row"><td class="font-medium">EN-2025-004</td><td>Lucas Mendoza</td><td style="color:#5a7a72">Playgroup Class</td><td style="color:#5a7a72">Oct 09, 2025</td><td><span class="badge badge-rejected">rejected</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- Recent Activity Feed -->
+          <div class="card p-5">
+            <h3 class="text-h4 mb-4">Recent Activity</h3>
+            <div id="dashboard-activity-feed">
+              <div class="log-row"><div class="log-dot" style="background:#2d6a4f"></div><div><p class="text-sm2 font-medium">Admin User logged in</p><p class="text-sm2" style="color:#5a7a72">Today, 9:01 AM</p></div></div>
+              <div class="log-row"><div class="log-dot" style="background:#c8a96e"></div><div><p class="text-sm2 font-medium">New enrollment: Olivia Santos</p><p class="text-sm2" style="color:#5a7a72">Today, 9:15 AM</p></div></div>
+              <div class="log-row"><div class="log-dot" style="background:#102c26"></div><div><p class="text-sm2 font-medium">Session logged: Mateo Reyes</p><p class="text-sm2" style="color:#5a7a72">Today, 10:30 AM</p></div></div>
+              <div class="log-row"><div class="log-dot" style="background:#e9c46a"></div><div><p class="text-sm2 font-medium">Payment recorded: PAY-801</p><p class="text-sm2" style="color:#5a7a72">Today, 11:00 AM</p></div></div>
+              <div class="log-row"><div class="log-dot" style="background:#c0392b"></div><div><p class="text-sm2 font-medium">Report released: REP-102</p><p class="text-sm2" style="color:#5a7a72">Today, 11:45 AM</p></div></div>
+            </div>
+            <button class="btn btn-ghost btn-sm w-full mt-4" onclick="showPage('activitylogs',document.querySelector('[onclick*=activitylogs]'))">View All Logs</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ SERVICES ══════════════════ -->
+      <div id="page-services" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">Services</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Manage service offerings and program information.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('modalAddService')">
+            <i data-lucide="plus" style="width:16px;height:16px"></i> Add Service
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <!-- ABA Therapy Card -->
+          <div class="card overflow-hidden">
+            <div class="p-6" style="background:linear-gradient(135deg,#102c26,#1a3d35)">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background:rgba(247,231,206,0.15)">
+                  <i data-lucide="brain" style="width:26px;height:26px;color:#f7e7ce"></i>
+                </div>
+                <span class="badge" style="background:rgba(45,106,79,0.4);color:#a7f3d0;border:none">Active</span>
+              </div>
+              <h3 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;color:#fff;margin-bottom:4px">ABA Therapy</h3>
+              <p style="color:rgba(247,231,206,0.7);font-size:13px">Applied Behavior Analysis – Individual therapy sessions for behavioral development.</p>
+            </div>
+            <div class="p-6">
+              <div class="grid grid-cols-3 gap-4 mb-5">
+                <div class="text-center p-3 rounded-input" style="background:#f5f0e8">
+                  <p style="font-size:20px;font-weight:700;font-family:'Poppins',sans-serif;color:#102c26">84</p>
+                  <p class="text-lbl" style="color:#5a7a72;font-size:10px">Students</p>
+                </div>
+                <div class="text-center p-3 rounded-input" style="background:#f5f0e8">
+                  <p style="font-size:20px;font-weight:700;font-family:'Poppins',sans-serif;color:#102c26">1hr</p>
+                  <p class="text-lbl" style="color:#5a7a72;font-size:10px">Avg Session</p>
+                </div>
+                <div class="text-center p-3 rounded-input" style="background:#f5f0e8">
+                  <p style="font-size:20px;font-weight:700;font-family:'Poppins',sans-serif;color:#102c26">3</p>
+                  <p class="text-lbl" style="color:#5a7a72;font-size:10px">Therapists</p>
+                </div>
+              </div>
+              <div class="space-y-2 mb-5 text-sm2">
+                <div class="flex items-center gap-2" style="color:#5a7a72"><i data-lucide="check-circle" style="width:15px;height:15px;color:#2d6a4f"></i> 1-on-1 individualized therapy</div>
+                <div class="flex items-center gap-2" style="color:#5a7a72"><i data-lucide="check-circle" style="width:15px;height:15px;color:#2d6a4f"></i> Progress tracked every session</div>
+                <div class="flex items-center gap-2" style="color:#5a7a72"><i data-lucide="check-circle" style="width:15px;height:15px;color:#2d6a4f"></i> Monthly progress reports</div>
+                <div class="flex items-center gap-2" style="color:#5a7a72"><i data-lucide="check-circle" style="width:15px;height:15px;color:#2d6a4f"></i> Parent consultation included</div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-primary btn-sm flex-1" onclick="openModal('modalServiceInfo')">View Details</button>
+                <button class="btn btn-ghost btn-sm" onclick="openModal('modalEditService')"><i data-lucide="edit" style="width:15px;height:15px"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playgroup Class Card -->
+          <div class="card overflow-hidden">
+            <div class="p-6" style="background:linear-gradient(135deg,#2d6a4f,#3a8a65)">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background:rgba(247,231,206,0.15)">
+                  <i data-lucide="smile" style="width:26px;height:26px;color:#f7e7ce"></i>
+                </div>
+                <span class="badge" style="background:rgba(45,106,79,0.4);color:#a7f3d0;border:none">Active</span>
+              </div>
+              <h3 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;color:#fff;margin-bottom:4px">Playgroup Class</h3>
+              <p style="color:rgba(247,231,206,0.7);font-size:13px">Early childhood education through structured play and social activities.</p>
+            </div>
+            <div class="p-6">
+              <div class="grid grid-cols-3 gap-4 mb-5">
+                <div class="text-center p-3 rounded-input" style="background:#f5f0e8">
+                  <p style="font-size:20px;font-weight:700;font-family:'Poppins',sans-serif;color:#102c26">44</p>
+                  <p class="text-lbl" style="color:#5a7a72;font-size:10px">Students</p>
+                </div>
+                <div class="text-center p-3 rounded-input" style="background:#f5f0e8">
+                  <p style="font-size:20px;font-weight:700;font-family:'Poppins',sans-serif;color:#102c26">2hrs</p>
+                  <p class="text-lbl" style="color:#5a7a72;font-size:10px">Per Class</p>
+                </div>
+                <div class="text-center p-3 rounded-input" style="background:#f5f0e8">
+                  <p style="font-size:20px;font-weight:700;font-family:'Poppins',sans-serif;color:#102c26">4</p>
+                  <p class="text-lbl" style="color:#5a7a72;font-size:10px">Teachers</p>
+                </div>
+              </div>
+              <div class="space-y-2 mb-5 text-sm2">
+                <div class="flex items-center gap-2" style="color:#5a7a72"><i data-lucide="check-circle" style="width:15px;height:15px;color:#2d6a4f"></i> Group activities & socialization</div>
+                <div class="flex items-center gap-2" style="color:#5a7a72"><i data-lucide="check-circle" style="width:15px;height:15px;color:#2d6a4f"></i> Structured play curriculum</div>
+                <div class="flex items-center gap-2" style="color:#5a7a72"><i data-lucide="check-circle" style="width:15px;height:15px;color:#2d6a4f"></i> School calendar activities</div>
+                <div class="flex items-center gap-2" style="color:#5a7a72"><i data-lucide="check-circle" style="width:15px;height:15px;color:#2d6a4f"></i> Term-end progress report</div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-primary btn-sm flex-1" onclick="openModal('modalServiceInfoPlaygroup')">View Details</button>
+                <button class="btn btn-ghost btn-sm" onclick="openModal('modalEditService')"><i data-lucide="edit" style="width:15px;height:15px"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Fee Schedule -->
+        <div class="card">
+          <div class="p-5" style="border-bottom:1px solid #d4c4aa">
+            <h3 class="text-h4">Service Fee Schedule</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead><tr class="tbl-header"><th>Service</th><th>Type</th><th>Fee</th><th>Frequency</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr class="tbl-row"><td class="font-medium">ABA Therapy</td><td>Individual Session</td><td class="font-semibold">₱1,500</td><td>Per session</td><td style="color:#5a7a72">1 hour</td></tr>
+                <tr class="tbl-row"><td class="font-medium">ABA Therapy</td><td>Package (10 sessions)</td><td class="font-semibold">₱12,000</td><td>Per package</td><td style="color:#5a7a72">Save ₱3,000</td></tr>
+                <tr class="tbl-row"><td class="font-medium">Playgroup Class</td><td>Monthly Enrollment</td><td class="font-semibold">₱4,500</td><td>Per month</td><td style="color:#5a7a72">2hrs/session, 3x/week</td></tr>
+                <tr class="tbl-row"><td class="font-medium">Playgroup Class</td><td>Registration Fee</td><td class="font-semibold">₱1,000</td><td>One-time</td><td style="color:#5a7a72">New students only</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ ENROLLMENTS ══════════════════ -->
+      <div id="page-enrollments" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">Enrollment Management</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Review and manage student enrollment applications.</p>
+          </div>
+          
+        </div>
+
+        <div class="card flex flex-col">
+          <div class="p-4" style="border-bottom:1px solid #d4c4aa;background:#fff">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex" style="border-bottom:1px solid #d4c4aa;gap:0">
+                <button class="tab-btn active" onclick="setTab(this,'enroll-tabs')">All</button>
+                <button class="tab-btn" onclick="setTab(this,'enroll-tabs')">Pending</button>
+                <button class="tab-btn" onclick="setTab(this,'enroll-tabs')">Approved</button>
+                <button class="tab-btn" onclick="setTab(this,'enroll-tabs')">Rejected</button>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="relative" style="min-width:240px">
+                  <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#5a7a72"></i>
+                  <input type="text" placeholder="Search enrollments..." class="input" style="padding-left:38px" />
+                </div>
+                <select class="select" style="width:auto">
+                  <option value="">All Services</option>
+                  <option>ABA Therapy</option>
+                  <option>Playgroup Class</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between px-5 py-3" style="background:#f5f0e8;border-bottom:1px solid #d4c4aa">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" class="w-4 h-4 rounded" />
+              <span class="text-sm2" style="color:#5a7a72">Select All</span>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn-secondary btn-xs">Approve Selected</button>
+              <button class="btn btn-xs" style="border:1.5px solid #c0392b;color:#c0392b;background:transparent">Reject Selected</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-white flex-1">
+            <table class="w-full">
+              <thead><tr class="tbl-header">
+                <th style="width:44px"></th>
+                <th>Student Name</th><th>Guardian</th><th>Service</th><th>Date Submitted</th><th>Status</th><th class="text-right">Actions</th>
+              </tr></thead>
+              <tbody>
+                <tr class="tbl-row"><td><input type="checkbox" class="w-4 h-4 rounded" /></td>
+                  <td><div class="font-medium">Olivia Santos</div><div class="text-sm2" style="color:#5a7a72">EN-2025-001</div></td>
+                  <td>Maria Santos</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td>
+                  <td style="color:#5a7a72">Oct 12, 2025</td>
+                  <td><span class="badge badge-pending">pending</span></td>
+                  <td class="text-right"><div class="flex items-center justify-end gap-1">
+                    <button class="p-1 rounded" style="color:#5a7a72" title="View" onclick="openModal('modalViewEnrollment')"><i data-lucide="eye" style="width:16px;height:16px"></i></button>
+                    <button class="p-1 rounded" style="color:#2d6a4f" title="Approve"><i data-lucide="check-circle" style="width:16px;height:16px"></i></button>
+                    <button class="p-1 rounded" style="color:#c0392b" title="Reject"><i data-lucide="x-circle" style="width:16px;height:16px"></i></button>
+                    <button class="p-1 rounded" style="color:#5a7a72" title="Message"><i data-lucide="message-square" style="width:16px;height:16px"></i></button>
+                  </div></td>
+                </tr>
+                <tr class="tbl-row"><td><input type="checkbox" class="w-4 h-4 rounded" /></td>
+                  <td><div class="font-medium">Mateo Reyes</div><div class="text-sm2" style="color:#5a7a72">EN-2025-002</div></td>
+                  <td>David Reyes</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td>
+                  <td style="color:#5a7a72">Oct 11, 2025</td>
+                  <td><span class="badge badge-active">active</span></td>
+                  <td class="text-right"><div class="flex items-center justify-end gap-1"><button class="p-1 rounded" style="color:#5a7a72" onclick="openModal('modalViewEnrollment')"><i data-lucide="eye" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#2d6a4f"><i data-lucide="check-circle" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#c0392b"><i data-lucide="x-circle" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#5a7a72"><i data-lucide="message-square" style="width:16px;height:16px"></i></button></div></td>
+                </tr>
+                <tr class="tbl-row"><td><input type="checkbox" class="w-4 h-4 rounded" /></td>
+                  <td><div class="font-medium">Sofia Cruz</div><div class="text-sm2" style="color:#5a7a72">EN-2025-003</div></td>
+                  <td>Elena Cruz</td><td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td>
+                  <td style="color:#5a7a72">Oct 10, 2025</td>
+                  <td><span class="badge badge-completed">completed</span></td>
+                  <td class="text-right"><div class="flex items-center justify-end gap-1"><button class="p-1 rounded" style="color:#5a7a72" onclick="openModal('modalViewEnrollment')"><i data-lucide="eye" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#2d6a4f"><i data-lucide="check-circle" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#c0392b"><i data-lucide="x-circle" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#5a7a72"><i data-lucide="message-square" style="width:16px;height:16px"></i></button></div></td>
+                </tr>
+                <tr class="tbl-row"><td><input type="checkbox" class="w-4 h-4 rounded" /></td>
+                  <td><div class="font-medium">Lucas Mendoza</div><div class="text-sm2" style="color:#5a7a72">EN-2025-004</div></td>
+                  <td>Jose Mendoza</td><td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td>
+                  <td style="color:#5a7a72">Oct 09, 2025</td>
+                  <td><span class="badge badge-rejected">rejected</span></td>
+                  <td class="text-right"><div class="flex items-center justify-end gap-1"><button class="p-1 rounded" style="color:#5a7a72" onclick="openModal('modalViewEnrollment')"><i data-lucide="eye" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#2d6a4f"><i data-lucide="check-circle" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#c0392b"><i data-lucide="x-circle" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#5a7a72"><i data-lucide="message-square" style="width:16px;height:16px"></i></button></div></td>
+                </tr>
+                <tr class="tbl-row"><td><input type="checkbox" class="w-4 h-4 rounded" /></td>
+                  <td><div class="font-medium">Isabella Garcia</div><div class="text-sm2" style="color:#5a7a72">EN-2025-005</div></td>
+                  <td>Ana Garcia</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td>
+                  <td style="color:#5a7a72">Oct 08, 2025</td>
+                  <td><span class="badge badge-pending">pending</span></td>
+                  <td class="text-right"><div class="flex items-center justify-end gap-1"><button class="p-1 rounded" style="color:#5a7a72" onclick="openModal('modalViewEnrollment')"><i data-lucide="eye" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#2d6a4f"><i data-lucide="check-circle" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#c0392b"><i data-lucide="x-circle" style="width:16px;height:16px"></i></button><button class="p-1 rounded" style="color:#5a7a72"><i data-lucide="message-square" style="width:16px;height:16px"></i></button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flex items-center justify-between px-5 py-4 bg-white" style="border-top:1px solid #d4c4aa">
+            <span class="text-sm2" style="color:#5a7a72">Showing 1 to 5 of 42 entries</span>
+            <div class="flex gap-1">
+              <button class="btn btn-ghost btn-xs" disabled>Previous</button>
+              <button class="btn btn-primary btn-xs">1</button>
+              <button class="btn btn-ghost btn-xs">2</button>
+              <button class="btn btn-ghost btn-xs">3</button>
+              <button class="btn btn-ghost btn-xs">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ STUDENTS ══════════════════ -->
+      <div id="page-students" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">Students Directory</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Manage enrolled students and their profiles.</p>
+          </div>
+        </div>
+        <div class="card flex flex-col overflow-hidden">
+          <div class="p-4 bg-white" style="border-bottom:1px solid #d4c4aa">
+            <div class="flex flex-col sm:flex-row gap-4">
+              <div class="relative flex-1" style="max-width:400px">
+                <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#5a7a72"></i>
+                <input type="text" placeholder="Search students by name or ID..." class="input" style="padding-left:38px" />
+              </div>
+              <select class="select" style="width:auto">
+                <option value="">All Services</option>
+                <option>ABA Therapy</option>
+                <option>Playgroup Class</option>
+              </select>
+              <button class="btn btn-ghost btn-sm"><i data-lucide="filter" style="width:16px;height:16px"></i> Filter</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto bg-white">
+            <table class="w-full">
+              <thead><tr class="tbl-header"><th>Student</th><th>ID</th><th>Age</th><th>Service</th><th>Guardian</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+              <tbody>
+                <tr class="tbl-row"><td><div class="flex items-center gap-3"><div class="avatar"><i data-lucide="user-circle" style="width:20px;height:20px;color:#102c26"></i></div><span class="font-medium">Mateo Reyes</span></div></td><td style="color:#5a7a72">STU-2025-001</td><td style="color:#5a7a72">4 yrs</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td><td style="color:#5a7a72">David Reyes</td><td><span class="badge badge-active">active</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:18px;height:18px;display:inline-block"></i></button></td></tr>
+                <tr class="tbl-row"><td><div class="flex items-center gap-3"><div class="avatar"><i data-lucide="user-circle" style="width:20px;height:20px;color:#102c26"></i></div><span class="font-medium">Sofia Cruz</span></div></td><td style="color:#5a7a72">STU-2025-002</td><td style="color:#5a7a72">3 yrs</td><td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td><td style="color:#5a7a72">Elena Cruz</td><td><span class="badge badge-active">active</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:18px;height:18px;display:inline-block"></i></button></td></tr>
+                <tr class="tbl-row"><td><div class="flex items-center gap-3"><div class="avatar"><i data-lucide="user-circle" style="width:20px;height:20px;color:#102c26"></i></div><span class="font-medium">Isabella Garcia</span></div></td><td style="color:#5a7a72">STU-2025-003</td><td style="color:#5a7a72">5 yrs</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td><td style="color:#5a7a72">Ana Garcia</td><td><span class="badge badge-active">active</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:18px;height:18px;display:inline-block"></i></button></td></tr>
+                <tr class="tbl-row"><td><div class="flex items-center gap-3"><div class="avatar"><i data-lucide="user-circle" style="width:20px;height:20px;color:#102c26"></i></div><span class="font-medium">Elijah Torres</span></div></td><td style="color:#5a7a72">STU-2025-004</td><td style="color:#5a7a72">4 yrs</td><td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td><td style="color:#5a7a72">Mark Torres</td><td><span class="badge badge-active">active</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:18px;height:18px;display:inline-block"></i></button></td></tr>
+                <tr class="tbl-row"><td><div class="flex items-center gap-3"><div class="avatar"><i data-lucide="user-circle" style="width:20px;height:20px;color:#102c26"></i></div><span class="font-medium">Liam Fernandez</span></div></td><td style="color:#5a7a72">STU-2024-089</td><td style="color:#5a7a72">6 yrs</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td><td style="color:#5a7a72">Rosa Fernandez</td><td><span class="badge badge-completed">completed</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:18px;height:18px;display:inline-block"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ APPOINTMENTS ══════════════════ -->
+      <div id="page-appointments" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">Appointments</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Schedule and manage therapy and playgroup appointment requests.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('modalAddAppointment')">
+            <i data-lucide="plus" style="width:16px;height:16px"></i> New Appointment
+          </button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="card col-span-1 p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-h4">October 2025</h3>
+              <div class="flex gap-2">
+                <button style="color:#5a7a72;font-size:18px;background:none;border:none;cursor:pointer">&lt;</button>
+                <button style="color:#5a7a72;font-size:18px;background:none;border:none;cursor:pointer">&gt;</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center mb-2">
+              <div class="text-lbl" style="color:#5a7a72">Su</div><div class="text-lbl" style="color:#5a7a72">Mo</div>
+              <div class="text-lbl" style="color:#5a7a72">Tu</div><div class="text-lbl" style="color:#5a7a72">We</div>
+              <div class="text-lbl" style="color:#5a7a72">Th</div><div class="text-lbl" style="color:#5a7a72">Fr</div>
+              <div class="text-lbl" style="color:#5a7a72">Sa</div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center" id="calendarDays"></div>
+            <div class="mt-4 pt-4" style="border-top:1px solid #d4c4aa">
+              <div class="flex items-center gap-2 text-sm2 mb-2"><span style="width:10px;height:10px;border-radius:50%;background:#102c26;display:inline-block"></span> Today</div>
+              <div class="flex items-center gap-2 text-sm2"><span style="width:10px;height:10px;border-radius:50%;background:#f7e7ce;border:1px solid #d4c4aa;display:inline-block"></span> Has appointment</div>
+            </div>
+          </div>
+          <div class="col-span-1 lg:col-span-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-h4">Upcoming Schedule</h3>
+              <div class="flex gap-2">
+                <span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA: 9</span>
+                <span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup: 5</span>
+              </div>
+            </div>
+            <div class="card p-4 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center" style="cursor:pointer;transition:border-color 0.2s" onmouseenter="this.style.borderColor='#c8a96e'" onmouseleave="this.style.borderColor='#d4c4aa'">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-input flex items-center justify-center flex-shrink-0" style="background:#f5f0e8"><i data-lucide="brain" style="width:22px;height:22px;color:#c8a96e"></i></div>
+                <div>
+                  <div class="text-h4" style="font-size:15px">Mateo Reyes</div>
+                  <div class="flex flex-wrap gap-3 mt-1 text-sm2" style="color:#5a7a72">
+                    <span class="flex items-center gap-1"><i data-lucide="clock" style="width:13px;height:13px"></i> Today, Oct 25 • 09:00 AM – 10:00 AM</span>
+                    <span class="flex items-center gap-1"><i data-lucide="user" style="width:13px;height:13px"></i> Dr. Santos</span>
+                  </div>
+                  <div class="mt-2"><span class="badge badge-info" style="font-size:11px;letter-spacing:0;text-transform:none">ABA Therapy</span></div>
+                </div>
+              </div>
+              <span class="badge badge-active">Confirmed</span>
+            </div>
+            <div class="card p-4 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center" style="cursor:pointer;transition:border-color 0.2s" onmouseenter="this.style.borderColor='#c8a96e'" onmouseleave="this.style.borderColor='#d4c4aa'">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-input flex items-center justify-center flex-shrink-0" style="background:#f5f0e8"><i data-lucide="smile" style="width:22px;height:22px;color:#2d6a4f"></i></div>
+                <div>
+                  <div class="text-h4" style="font-size:15px">Sofia Cruz</div>
+                  <div class="flex flex-wrap gap-3 mt-1 text-sm2" style="color:#5a7a72">
+                    <span class="flex items-center gap-1"><i data-lucide="clock" style="width:13px;height:13px"></i> Today, Oct 25 • 10:00 AM – 12:00 PM</span>
+                    <span class="flex items-center gap-1"><i data-lucide="user" style="width:13px;height:13px"></i> Ms. Rivera</span>
+                  </div>
+                  <div class="mt-2"><span class="badge badge-active" style="font-size:11px;letter-spacing:0;text-transform:none">Playgroup Class</span></div>
+                </div>
+              </div>
+              <span class="badge badge-pending">Pending</span>
+            </div>
+            <div class="card p-4 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center" style="cursor:pointer;transition:border-color 0.2s" onmouseenter="this.style.borderColor='#c8a96e'" onmouseleave="this.style.borderColor='#d4c4aa'">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-input flex items-center justify-center flex-shrink-0" style="background:#f5f0e8"><i data-lucide="brain" style="width:22px;height:22px;color:#c8a96e"></i></div>
+                <div>
+                  <div class="text-h4" style="font-size:15px">Isabella Garcia</div>
+                  <div class="flex flex-wrap gap-3 mt-1 text-sm2" style="color:#5a7a72">
+                    <span class="flex items-center gap-1"><i data-lucide="clock" style="width:13px;height:13px"></i> Tomorrow, Oct 26 • 01:00 PM – 02:00 PM</span>
+                    <span class="flex items-center gap-1"><i data-lucide="user" style="width:13px;height:13px"></i> Dr. Mendoza</span>
+                  </div>
+                  <div class="mt-2"><span class="badge badge-info" style="font-size:11px;letter-spacing:0;text-transform:none">ABA Therapy</span></div>
+                </div>
+              </div>
+              <span class="badge badge-active">Confirmed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ THERAPY SESSIONS ══════════════════ -->
+      <div id="page-sessions" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">Therapy Sessions</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Log and track ABA Therapy & Playgroup Class sessions.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('modalLogSession')">Log New Session</button>
+        </div>
+
+        <!-- Session Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="card-stat p-5" style="border-top-color:#c8a96e">
+            <div class="flex justify-between items-center">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <i data-lucide="brain" style="width:16px;height:16px;color:#c8a96e"></i>
+                  <p class="text-lbl" style="color:#5a7a72">ABA Therapy Sessions</p>
+                </div>
+                <h2 class="text-h2 mt-2">210</h2>
+                <p class="text-sm2 mt-1" style="color:#5a7a72">This month • 84 students</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#2d6a4f">
+            <div class="flex justify-between items-center">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <i data-lucide="smile" style="width:16px;height:16px;color:#2d6a4f"></i>
+                  <p class="text-lbl" style="color:#5a7a72">Playgroup Class Sessions</p>
+                </div>
+                <h2 class="text-h2 mt-2">48</h2>
+                <p class="text-sm2 mt-1" style="color:#5a7a72">This month • 44 students</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card flex flex-col overflow-hidden bg-white">
+          <div class="p-4 flex items-center justify-between" style="border-bottom:1px solid #d4c4aa">
+            <div class="flex gap-0">
+              <button class="tab-btn active" onclick="setTab(this,'session-tabs')">All Sessions</button>
+              <button class="tab-btn" onclick="setTab(this,'session-tabs')">ABA Therapy</button>
+              <button class="tab-btn" onclick="setTab(this,'session-tabs')">Playgroup Class</button>
+            </div>
+            <div class="relative" style="max-width:300px">
+              <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#5a7a72"></i>
+              <input type="text" placeholder="Search sessions..." class="input" style="padding-left:38px" />
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead><tr class="tbl-header">
+                <th>Session ID</th><th>Student</th><th>Service Type</th><th>Date</th><th>Staff</th><th>Duration</th><th>Sessions Complete</th><th>Status</th><th class="text-right">Actions</th>
+              </tr></thead>
+              <tbody>
+                <tr class="tbl-row"><td class="font-medium">SES-102</td><td>Mateo Reyes</td>
+                  <td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td>
+                  <td style="color:#5a7a72">Oct 24, 2025</td><td style="color:#5a7a72">Dr. Santos</td><td style="color:#5a7a72">60 min</td>
+                  <td class="text-sm2" data-session-counter="Mateo Reyes" style="color:#5a7a72">0/60</td>
+                  <td><span class="badge badge-completed">completed</span></td>
+                  <td class="text-right"><button class="btn-success-sm btn flex items-center gap-1"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Report Logged</button></td></tr>
+                <tr class="tbl-row"><td class="font-medium">SES-103</td><td>Sofia Cruz</td>
+                  <td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td>
+                  <td style="color:#5a7a72">Oct 24, 2025</td><td style="color:#5a7a72">Ms. Rivera</td><td style="color:#5a7a72">120 min</td>
+                  <td class="text-sm2" data-session-counter="Sofia Cruz" style="color:#5a7a72">0/60</td>
+                  <td><span class="badge badge-completed">completed</span></td>
+                  <td class="text-right">
+                    <button class="btn btn-secondary btn-xs flex items-center gap-1" onclick="startTherapyProgress('Sofia Cruz')">
+                      <i data-lucide="file-text" style="width:13px;height:13px"></i> Create Report
+                    </button>
+                  </td>
+                </tr>
+                <tr class="tbl-row"><td class="font-medium">SES-104</td><td>Isabella Garcia</td>
+                  <td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td>
+                  <td style="color:#5a7a72">Oct 23, 2025</td><td style="color:#5a7a72">Dr. Mendoza</td><td style="color:#5a7a72">60 min</td>
+                  <td class="text-sm2" data-session-counter="Isabella Garcia" style="color:#5a7a72">0/60</td>
+                  <td><span class="badge badge-completed">completed</span></td>
+                  <td class="text-right"><button class="btn-success-sm btn flex items-center gap-1"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Report Logged</button></td></tr>
+                <tr class="tbl-row"><td class="font-medium">SES-105</td><td>Elijah Torres</td>
+                  <td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td>
+                  <td style="color:#5a7a72">Oct 23, 2025</td><td style="color:#5a7a72">Ms. Rivera</td><td style="color:#5a7a72">120 min</td>
+                  <td class="text-sm2" data-session-counter="Elijah Torres" style="color:#5a7a72">0/60</td>
+                  <td><span class="badge badge-completed">completed</span></td>
+                  <td class="text-right">
+                    <button class="btn btn-secondary btn-xs flex items-center gap-1" onclick="startTherapyProgress('Elijah Torres')">
+                      <i data-lucide="file-text" style="width:13px;height:13px"></i> Create Report
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      
+      <!-- ══════════════════ SCHOOL CALENDAR ══════════════════ -->
+      <div id="page-calendar" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">School Calendar</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Manage Playgroup program activities and school events.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('modalAddEvent')">
+            <i data-lucide="plus" style="width:16px;height:16px"></i> Add Event
+          </button>
+        </div>
+
+        <!-- Calendar Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="card-stat p-5" style="border-top-color:#2d6a4f">
+            <div class="flex justify-between items-center">
+              <div><p class="text-lbl" style="color:#5a7a72">Events This Month</p><h2 class="text-h2 mt-2">12</h2></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(45,106,79,0.1)">
+                <i data-lucide="calendar-days" style="width:22px;height:22px;color:#2d6a4f"></i>
+              </div>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#c8a96e">
+            <div class="flex justify-between items-center">
+              <div><p class="text-lbl" style="color:#5a7a72">Upcoming Events</p><h2 class="text-h2 mt-2">4</h2></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(200,169,110,0.1)">
+                <i data-lucide="clock" style="width:22px;height:22px;color:#c8a96e"></i>
+              </div>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#102c26">
+            <div class="flex justify-between items-center">
+              <div><p class="text-lbl" style="color:#5a7a72">No School Days</p><h2 class="text-h2 mt-2">2</h2></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(16,44,38,0.08)">
+                <i data-lucide="calendar-x" style="width:22px;height:22px;color:#102c26"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events List -->
+        <div class="card">
+          <div class="p-5" style="border-bottom:1px solid #d4c4aa"><h3 class="text-h4">October 2025 – Events</h3></div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead><tr class="tbl-header"><th>Event</th><th>Date</th><th>Type</th><th>Target</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+              <tbody>
+                <tr class="tbl-row"><td class="font-medium">Orientation Day</td><td style="color:#5a7a72">Oct 7, 2025</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">Program</span></td><td style="color:#5a7a72">Playgroup Class</td><td><span class="badge badge-completed">Done</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:16px;height:16px"></i></button></td></tr>
+                <tr class="tbl-row"><td class="font-medium">Halloween Party</td><td style="color:#5a7a72">Oct 31, 2025</td><td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Activity</span></td><td style="color:#5a7a72">All Students</td><td><span class="badge badge-pending">Upcoming</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:16px;height:16px"></i></button></td></tr>
+                <tr class="tbl-row"><td class="font-medium">Parent-Teacher Meeting</td><td style="color:#5a7a72">Oct 28, 2025</td><td><span class="badge badge-draft" style="font-size:10px;letter-spacing:0;text-transform:none">Meeting</span></td><td style="color:#5a7a72">Playgroup Class</td><td><span class="badge badge-pending">Upcoming</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:16px;height:16px"></i></button></td></tr>
+                <tr class="tbl-row"><td class="font-medium">No Classes – National Holiday</td><td style="color:#5a7a72">Oct 30, 2025</td><td><span class="badge badge-rejected" style="font-size:10px;letter-spacing:0;text-transform:none">No School</span></td><td style="color:#5a7a72">All Programs</td><td><span class="badge badge-pending">Upcoming</span></td><td class="text-right"><button style="color:#5a7a72"><i data-lucide="more-vertical" style="width:16px;height:16px"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ PAYMENTS ══════════════════ -->
+      <div id="page-payments" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">Cash Payments</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Track cash transactions for ABA Therapy and Playgroup Class.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('modalRecordPayment')">
+            <i data-lucide="wallet" style="width:16px;height:16px"></i> Record Cash Payment
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="card-stat p-5" style="border-top-color:#2d6a4f">
+            <div class="flex justify-between items-center">
+              <div><p class="text-lbl" style="color:#5a7a72">Cash Collected (Today)</p><h2 class="text-h2 mt-2">₱18,500</h2></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(45,106,79,0.1)"><i data-lucide="dollar-sign" style="width:22px;height:22px;color:#2d6a4f"></i></div>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#c8a96e">
+            <div class="flex justify-between items-center">
+              <div><p class="text-lbl" style="color:#5a7a72">Cash Collected (Month)</p><h2 class="text-h2 mt-2">₱142,000</h2></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(200,169,110,0.1)"><i data-lucide="trending-up" style="width:22px;height:22px;color:#c8a96e"></i></div>
+            </div>
+          </div>
+          <div class="card-stat p-5" style="border-top-color:#e9c46a">
+            <div class="flex justify-between items-center">
+              <div><p class="text-lbl" style="color:#5a7a72">Pending Cash Deposits</p><h2 class="text-h2 mt-2">₱25,000</h2></div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:rgba(233,196,106,0.18)"><i data-lucide="wallet" style="width:22px;height:22px;color:#9c7d24"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="card flex flex-col overflow-hidden bg-white">
+          <div class="p-4 flex justify-between items-center" style="border-bottom:1px solid #d4c4aa">
+            <div class="flex gap-0">
+              <button class="tab-btn active" onclick="setTab(this,'pay-tabs')">All</button>
+              <button class="tab-btn" onclick="setTab(this,'pay-tabs')">ABA Therapy</button>
+              <button class="tab-btn" onclick="setTab(this,'pay-tabs')">Playgroup Class</button>
+            </div>
+            <button class="btn btn-ghost btn-sm"><i data-lucide="download" style="width:16px;height:16px"></i> Export</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead><tr class="tbl-header"><th>Receipt No.</th><th>Student</th><th>Service</th><th>Purpose</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr class="tbl-row"><td class="font-medium">PAY-801</td><td>Mateo Reyes</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td><td style="color:#5a7a72">10-Session Package</td><td class="font-semibold">₱12,000</td><td style="color:#5a7a72">Oct 25, 2025</td><td><span class="badge badge-completed">completed</span></td></tr>
+                <tr class="tbl-row"><td class="font-medium">PAY-802</td><td>Isabella Garcia</td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td><td style="color:#5a7a72">Single Session</td><td class="font-semibold">₱1,500</td><td style="color:#5a7a72">Oct 24, 2025</td><td><span class="badge badge-completed">completed</span></td></tr>
+                <tr class="tbl-row"><td class="font-medium">PAY-803</td><td>Elijah Torres</td><td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td><td style="color:#5a7a72">Monthly Tuition</td><td class="font-semibold">₱4,500</td><td style="color:#5a7a72">Oct 23, 2025</td><td><span class="badge badge-pending">pending</span></td></tr>
+                <tr class="tbl-row"><td class="font-medium">PAY-804</td><td>Sofia Cruz</td><td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td><td style="color:#5a7a72">Registration Fee</td><td class="font-semibold">₱1,000</td><td style="color:#5a7a72">Oct 22, 2025</td><td><span class="badge badge-completed">completed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ PROGRESS REPORTS ══════════════════ -->
+      <div id="page-reports" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">Progress Reports</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Review, release, and download student progress reports.</p>
+          </div>
+        </div>
+        <div class="card flex flex-col overflow-hidden bg-white">
+          <div class="p-4 flex items-center justify-between" style="border-bottom:1px solid #d4c4aa">
+            <div class="flex gap-0">
+              <button class="tab-btn active" onclick="setTab(this,'rpt-tabs')">All Reports</button>
+              <button class="tab-btn" onclick="setTab(this,'rpt-tabs')">ABA Therapy</button>
+              <button class="tab-btn" onclick="setTab(this,'rpt-tabs')">Playgroup Class</button>
+              <button class="tab-btn" onclick="setTab(this,'rpt-tabs')">Draft</button>
+              <button class="tab-btn" onclick="setTab(this,'rpt-tabs')">Released</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead><tr class="tbl-header"><th>Report ID</th><th>Student</th><th>Service</th><th>Type</th><th>Sessions Complete</th><th>Generated Date</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+              <tbody id="reports-tbody">
+                <tr class="tbl-row" data-student="Mateo Reyes"><td class="font-medium">REP-101</td><td>Mateo Reyes</td>
+                  <td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td>
+                  <td style="color:#5a7a72">Monthly Progress</td><td class="text-sm2" data-sessions-cell="Mateo Reyes" style="color:#5a7a72">0/60</td><td style="color:#5a7a72">Oct 25, 2025</td>
+                  <td><span class="badge badge-draft">draft</span></td>
+                  <td class="text-right"><button class="btn btn-primary btn-xs flex items-center gap-1" onclick="openModal('modalReleaseReport')"><i data-lucide="send" style="width:13px;height:13px"></i> Release</button></td></tr>
+                <tr class="tbl-row" data-student="Isabella Garcia"><td class="font-medium">REP-102</td><td>Isabella Garcia</td>
+                  <td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">ABA Therapy</span></td>
+                  <td style="color:#5a7a72">Initial Assessment</td><td class="text-sm2" data-sessions-cell="Isabella Garcia" style="color:#5a7a72">0/60</td><td style="color:#5a7a72">Oct 23, 2025</td>
+                  <td><span class="badge badge-released">released</span></td>
+                  <td class="text-right"><div class="flex justify-end items-center gap-2">
+                    <span class="flex items-center gap-1 text-sm2 font-medium" style="color:#2d6a4f"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Released</span>
+                    <button class="btn btn-secondary btn-xs flex items-center gap-1"><i data-lucide="download" style="width:13px;height:13px"></i> PDF</button>
+                  </div></td></tr>
+                <tr class="tbl-row" data-student="Sofia Cruz"><td class="font-medium">REP-103</td><td>Sofia Cruz</td>
+                  <td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td>
+                  <td style="color:#5a7a72">Term Progress Report</td><td class="text-sm2" data-sessions-cell="Sofia Cruz" style="color:#5a7a72">0/60</td><td style="color:#5a7a72">Oct 20, 2025</td>
+                  <td><span class="badge badge-released">released</span></td>
+                  <td class="text-right"><div class="flex justify-end items-center gap-2">
+                    <span class="flex items-center gap-1 text-sm2 font-medium" style="color:#2d6a4f"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Released</span>
+                    <button class="btn btn-secondary btn-xs flex items-center gap-1"><i data-lucide="download" style="width:13px;height:13px"></i> PDF</button>
+                  </div></td></tr>
+                <tr class="tbl-row" data-student="Elijah Torres"><td class="font-medium">REP-104</td><td>Elijah Torres</td>
+                  <td><span class="badge badge-active" style="font-size:10px;letter-spacing:0;text-transform:none">Playgroup Class</span></td>
+                  <td style="color:#5a7a72">Monthly Activity Report</td><td class="text-sm2" data-sessions-cell="Elijah Torres" style="color:#5a7a72">0/60</td><td style="color:#5a7a72">Oct 18, 2025</td>
+                  <td><span class="badge badge-draft">draft</span></td>
+                  <td class="text-right"><button class="btn btn-primary btn-xs flex items-center gap-1" onclick="openModal('modalReleaseReport')"><i data-lucide="send" style="width:13px;height:13px"></i> Release</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ ACTIVITY LOGS ══════════════════ -->
+      <div id="page-activitylogs" class="page fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-h2">Activity Logs</h1>
+            <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Audit trail of all user actions and system events.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm"><i data-lucide="download" style="width:16px;height:16px"></i> Export Logs</button>
+        </div>
+
+        <!-- Log Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-6">
+          <div class="card-stat p-4" style="border-top-color:#102c26">
+            <p class="text-lbl" style="color:#5a7a72">Logins Today</p>
+            <p class="text-h2 mt-1" style="font-size:24px">6</p>
+          </div>
+          <div class="card-stat p-4" style="border-top-color:#2d6a4f">
+            <p class="text-lbl" style="color:#5a7a72">Actions Today</p>
+            <p class="text-h2 mt-1" style="font-size:24px">42</p>
+          </div>
+          <div class="card-stat p-4" style="border-top-color:#c8a96e">
+            <p class="text-lbl" style="color:#5a7a72">Active Sessions</p>
+            <p class="text-h2 mt-1" style="font-size:24px">3</p>
+          </div>
+          <div class="card-stat p-4" style="border-top-color:#c0392b">
+            <p class="text-lbl" style="color:#5a7a72">Failed Logins</p>
+            <p class="text-h2 mt-1" style="font-size:24px">1</p>
+          </div>
+        </div>
+
+        <div class="card flex flex-col overflow-hidden bg-white">
+          <div class="p-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between" style="border-bottom:1px solid #d4c4aa">
+            <div class="flex gap-0">
+              <button class="tab-btn active" onclick="setTab(this,'log-tabs')">All Events</button>
+              <button class="tab-btn" onclick="setTab(this,'log-tabs')">Login/Logout</button>
+              <button class="tab-btn" onclick="setTab(this,'log-tabs')">Data Changes</button>
+              <button class="tab-btn" onclick="setTab(this,'log-tabs')">Errors</button>
+            </div>
+            <div class="flex gap-3">
+              <div class="relative">
+                <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#5a7a72"></i>
+                <input type="text" placeholder="Search logs..." class="input" style="padding-left:38px;width:220px" />
+              </div>
+              <input type="date" class="input" style="width:auto" value="2025-10-25" />
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead><tr class="tbl-header"><th>Timestamp</th><th>User</th><th>Role</th><th>Action</th><th>Module</th><th>IP Address</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>09:01:14 AM</td><td><div class="font-medium">Admin User</div></td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">Administrator</span></td><td style="color:#5a7a72">Logged In</td><td style="color:#5a7a72">Auth</td><td style="color:#5a7a72;font-size:12px">112.204.x.x</td><td><span class="badge badge-active">Success</span></td></tr>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>09:15:02 AM</td><td><div class="font-medium">Admin User</div></td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">Administrator</span></td><td style="color:#5a7a72">Created Enrollment – Olivia Santos</td><td style="color:#5a7a72">Enrollments</td><td style="color:#5a7a72;font-size:12px">112.204.x.x</td><td><span class="badge badge-active">Success</span></td></tr>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>10:30:45 AM</td><td><div class="font-medium">Dr. Santos</div></td><td><span class="badge badge-draft" style="font-size:10px;letter-spacing:0;text-transform:none">Therapist</span></td><td style="color:#5a7a72">Logged Session – Mateo Reyes (SES-102)</td><td style="color:#5a7a72">Sessions</td><td style="color:#5a7a72;font-size:12px">112.204.x.x</td><td><span class="badge badge-active">Success</span></td></tr>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>11:00:22 AM</td><td><div class="font-medium">Admin User</div></td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">Administrator</span></td><td style="color:#5a7a72">Recorded Payment – PAY-801</td><td style="color:#5a7a72">Payments</td><td style="color:#5a7a72;font-size:12px">112.204.x.x</td><td><span class="badge badge-active">Success</span></td></tr>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>11:45:08 AM</td><td><div class="font-medium">Admin User</div></td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">Administrator</span></td><td style="color:#5a7a72">Released Report – REP-102 (Isabella Garcia)</td><td style="color:#5a7a72">Reports</td><td style="color:#5a7a72;font-size:12px">112.204.x.x</td><td><span class="badge badge-active">Success</span></td></tr>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>01:10:53 PM</td><td><div class="font-medium">Ms. Rivera</div></td><td><span class="badge badge-draft" style="font-size:10px;letter-spacing:0;text-transform:none">Therapist</span></td><td style="color:#5a7a72">Logged In</td><td style="color:#5a7a72">Auth</td><td style="color:#5a7a72;font-size:12px">112.210.x.x</td><td><span class="badge badge-active">Success</span></td></tr>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>01:12:00 PM</td><td><div class="font-medium">Unknown</div></td><td><span class="badge badge-rejected" style="font-size:10px;letter-spacing:0;text-transform:none">—</span></td><td style="color:#c0392b">Failed Login Attempt</td><td style="color:#5a7a72">Auth</td><td style="color:#5a7a72;font-size:12px">203.177.x.x</td><td><span class="badge badge-rejected">Failed</span></td></tr>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>02:05:30 PM</td><td><div class="font-medium">Ms. Rivera</div></td><td><span class="badge badge-draft" style="font-size:10px;letter-spacing:0;text-transform:none">Therapist</span></td><td style="color:#5a7a72">Logged Session – Sofia Cruz (SES-103)</td><td style="color:#5a7a72">Sessions</td><td style="color:#5a7a72;font-size:12px">112.210.x.x</td><td><span class="badge badge-active">Success</span></td></tr>
+                <tr class="tbl-row"><td style="color:#5a7a72;font-size:13px">Oct 25, 2025<br>04:30:00 PM</td><td><div class="font-medium">Admin User</div></td><td><span class="badge badge-info" style="font-size:10px;letter-spacing:0;text-transform:none">Administrator</span></td><td style="color:#5a7a72">Approved Enrollment – EN-2025-002 (Mateo Reyes)</td><td style="color:#5a7a72">Enrollments</td><td style="color:#5a7a72;font-size:12px">112.204.x.x</td><td><span class="badge badge-active">Success</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flex items-center justify-between px-5 py-4 bg-white" style="border-top:1px solid #d4c4aa">
+            <span class="text-sm2" style="color:#5a7a72">Showing 1 to 9 of 42 log entries</span>
+            <div class="flex gap-1">
+              <button class="btn btn-ghost btn-xs" disabled>Previous</button>
+              <button class="btn btn-primary btn-xs">1</button>
+              <button class="btn btn-ghost btn-xs">2</button>
+              <button class="btn btn-ghost btn-xs">3</button>
+              <button class="btn btn-ghost btn-xs">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════ SETTINGS ══════════════════ -->
+      <div id="page-settings" class="page fade-in" style="max-width:900px">
+        <div class="mb-6">
+          <h1 class="text-h2">Settings</h1>
+          <p class="text-sm2" style="color:#5a7a72;margin-top:4px">Manage user preferences and system configuration.</p>
+        </div>
+        <div class="flex flex-col md:flex-row gap-6">
+          <div class="w-full md:w-56 space-y-1 flex-shrink-0">
+            <button class="settings-nav-btn active" onclick="setSettingsTab(this,'profile')"><i data-lucide="user" style="width:18px;height:18px"></i> User Profile</button>
+            <button class="settings-nav-btn" onclick="setSettingsTab(this,'roles')"><i data-lucide="shield" style="width:18px;height:18px"></i> Role Management</button>
+            <button class="settings-nav-btn" onclick="setSettingsTab(this,'notifications')"><i data-lucide="bell" style="width:18px;height:18px"></i> Notifications</button>
+            <button class="settings-nav-btn" onclick="setSettingsTab(this,'security')"><i data-lucide="lock" style="width:18px;height:18px"></i> Security</button>
+          </div>
+          <div class="card flex-1 p-6 bg-white" style="min-height:480px">
+            <!-- Profile -->
+            <div id="settings-profile" class="settings-panel">
+              <h3 class="text-h4 mb-5 pb-4 section-header-bar" style="border-bottom:1px solid #d4c4aa">Profile Information</h3>
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5"><label class="text-sm2 font-medium">First Name</label><input class="input" value="Admin" /></div>
+                  <div class="space-y-1.5"><label class="text-sm2 font-medium">Last Name</label><input class="input" value="User" /></div>
+                </div>
+                <div class="space-y-1.5"><label class="text-sm2 font-medium">Email Address</label><input class="input" value="admin@cambridgeshire.edu.ph" type="email" /></div>
+                <div class="space-y-1.5"><label class="text-sm2 font-medium">Role</label><input class="input" value="Administrator" disabled style="background:#f5f0e8" /></div>
+                <div class="flex justify-end gap-3 pt-4">
+                  <button class="btn btn-ghost btn-sm">Cancel</button>
+                  <button class="btn btn-primary btn-sm">Save Changes</button>
+                </div>
+              </div>
+            </div>
+            <!-- Roles -->
+            <div id="settings-roles" class="settings-panel" style="display:none">
+              <div class="flex justify-between items-center mb-5 pb-4" style="border-bottom:1px solid #d4c4aa">
+                <h3 class="text-h4 section-header-bar">Role & Permission Management</h3>
+                <button class="btn btn-ghost btn-sm" onclick="openUserAccountModal()">
+                  <i data-lucide="user-plus" style="width:15px;height:15px"></i> New Account
+                </button>
+              </div>
+              <div class="space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-input" style="border:1px solid #d4c4aa;transition:border-color 0.18s" onmouseenter="this.style.borderColor='#102c26'" onmouseleave="this.style.borderColor='#d4c4aa'">
+                  <div><div class="flex items-center gap-2 mb-1"><span class="font-semibold">Administrator</span><span class="badge" style="background:#f5f0e8;color:#5a7a72;border:none;font-size:10px;letter-spacing:0">3 users</span></div><p class="text-sm2" style="color:#5a7a72">Full access to all system features and billing.</p></div>
+                  <button class="btn btn-ghost btn-xs mt-3 sm:mt-0" onclick="openRolePermissions('Administrator')">Edit Permissions</button>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-input" style="border:1px solid #d4c4aa;transition:border-color 0.18s" onmouseenter="this.style.borderColor='#102c26'" onmouseleave="this.style.borderColor='#d4c4aa'">
+                  <div><div class="flex items-center gap-2 mb-1"><span class="font-semibold">Therapist</span><span class="badge" style="background:#f5f0e8;color:#5a7a72;border:none;font-size:10px;letter-spacing:0">8 users</span></div><p class="text-sm2" style="color:#5a7a72">Access to assigned students, ABA scheduling, and session logging.</p></div>
+                  <button class="btn btn-ghost btn-xs mt-3 sm:mt-0" onclick="openRolePermissions('Therapist')">Edit Permissions</button>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-input" style="border:1px solid #d4c4aa;transition:border-color 0.18s" onmouseenter="this.style.borderColor='#102c26'" onmouseleave="this.style.borderColor='#d4c4aa'">
+                  <div><div class="flex items-center gap-2 mb-1"><span class="font-semibold">Teacher</span><span class="badge" style="background:#f5f0e8;color:#5a7a72;border:none;font-size:10px;letter-spacing:0">4 users</span></div><p class="text-sm2" style="color:#5a7a72">Manage Playgroup class rosters, calendar events, and student progress.</p></div>
+                  <button class="btn btn-ghost btn-xs mt-3 sm:mt-0" onclick="openRolePermissions('Teacher')">Edit Permissions</button>
+                </div>
+                <div class="mt-6">
+                  <h4 class="text-lbl mb-3" style="color:#102c26">User Accounts (Preview)</h4>
+                  <div class="rounded-input border" style="border-color:#d4c4aa;overflow:hidden">
+                    <table class="w-full">
+                      <thead>
+                        <tr class="tbl-header">
+                          <th>User</th>
+                          <th>Role</th>
+                          <th>Status</th>
+                          <th class="text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="tbl-row">
+                          <td>Admin User</td>
+                          <td style="color:#5a7a72">Administrator</td>
+                          <td><span class="badge badge-active">active</span></td>
+                          <td class="text-right">
+                            <button class="btn-ghost-sm" onclick="openUserAccountModal()">Edit</button>
+                            <button class="btn-danger-sm" onclick="handleDeleteUserAccount('Admin User')">Delete</button>
+                          </td>
+                        </tr>
+                        <tr class="tbl-row">
+                          <td>Dr. Santos</td>
+                          <td style="color:#5a7a72">Therapist</td>
+                          <td><span class="badge badge-active">active</span></td>
+                          <td class="text-right">
+                            <button class="btn-ghost-sm" onclick="openUserAccountModal()">Edit</button>
+                            <button class="btn-danger-sm" onclick="handleDeleteUserAccount('Dr. Santos')">Delete</button>
+                          </td>
+                        </tr>
+                        <tr class="tbl-row">
+                          <td>Ms. Rivera</td>
+                          <td style="color:#5a7a72">Teacher</td>
+                          <td><span class="badge badge-active">active</span></td>
+                          <td class="text-right">
+                            <button class="btn-ghost-sm" onclick="openUserAccountModal()">Edit</button>
+                            <button class="btn-danger-sm" onclick="handleDeleteUserAccount('Ms. Rivera')">Delete</button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="text-sm2 mt-2" style="color:#5a7a72">
+                    This table is prepared for future account creation and deactivation features tied to each role.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="settings-notifications" class="settings-panel" style="display:none">
+              <h3 class="text-h4 mb-5 pb-4 section-header-bar" style="border-bottom:1px solid #d4c4aa">Notification Preferences</h3>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between py-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#eff6ff;color:#2563eb"><i data-lucide="mail" style="width:17px;height:17px"></i></div>
+                    <div><p class="font-medium text-body">Email Notifications</p><p class="text-sm2" style="color:#5a7a72">Receive daily summaries and critical alerts via email.</p></div>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+                </div>
+                <div class="flex items-center justify-between py-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#f5f3ff;color:#7c3aed"><i data-lucide="smartphone" style="width:17px;height:17px"></i></div>
+                    <div><p class="font-medium text-body">SMS Alerts</p><p class="text-sm2" style="color:#5a7a72">Get text messages for appointment cancellations.</p></div>
+                  </div>
+                  <label class="toggle"><input type="checkbox" /><span class="toggle-slider"></span></label>
+                </div>
+              </div>
+            </div>
+            <!-- Security -->
+            <div id="settings-security" class="settings-panel" style="display:none">
+              <h3 class="text-h4 mb-5 pb-4 section-header-bar" style="border-bottom:1px solid #d4c4aa">Security Settings</h3>
+              <div class="space-y-5">
+                <div class="flex items-start gap-4 p-4 rounded-input" style="background:#f5f0e8;border:1px solid #d4c4aa">
+                  <i data-lucide="shield" style="width:22px;height:22px;color:#2d6a4f;flex-shrink:0;margin-top:2px"></i>
+                  <div>
+                    <h4 class="font-semibold">Two-Factor Authentication (2FA)</h4>
+                    <p class="text-sm2 mt-1 mb-3" style="color:#5a7a72">Add an extra layer of security by requiring a verification code upon login.</p>
+                    <button class="btn btn-ghost btn-sm" style="background:#fff">Enable 2FA</button>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="font-medium mb-3">Password Management</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="password" placeholder="Current Password" class="input" />
+                    <div></div>
+                    <input type="password" placeholder="New Password" class="input" />
+                    <input type="password" placeholder="Confirm New Password" class="input" />
+                  </div>
+                  <button class="btn btn-secondary btn-sm mt-4">Update Password</button>
+                </div>
+                <div class="pt-4" style="border-top:1px solid #d4c4aa">
+                  <h4 class="font-medium mb-3 flex items-center gap-2"><i data-lucide="history" style="width:16px;height:16px"></i> Recent Login Activity</h4>
+                  <div class="flex justify-between items-center text-sm2">
+                    <div><span class="font-medium">MacBook Pro – Chrome</span><p style="color:#5a7a72">Manila, Philippines • IP: 112.204.x.x</p></div>
+                    <span class="badge badge-active" style="font-size:10px">Active Now</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ MODALS ═══════════════════════════ -->
+
+<!-- View Enrollment Modal -->
+<div id="modalViewEnrollment" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalViewEnrollment')">
+  <div class="modal-box modal-lg">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Enrollment Details – EN-2025-001</h2>
+      <button onclick="closeModal('modalViewEnrollment')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="flex items-center gap-4 mb-6 p-4 rounded-input" style="background:#f5f0e8">
+        <div class="avatar" style="width:56px;height:56px;font-size:20px">OS</div>
+        <div>
+          <h3 class="text-h4">Olivia Santos</h3>
+          <p class="text-sm2" style="color:#5a7a72">EN-2025-001 • ABA Therapy • Submitted Oct 12, 2025</p>
+          <span class="badge badge-pending mt-1">pending</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4 text-sm2">
+        <div><p style="color:#5a7a72">Date of Birth</p><p class="font-medium">Jan 5, 2021 (4 yrs)</p></div>
+        <div><p style="color:#5a7a72">Gender</p><p class="font-medium">Female</p></div>
+        <div><p style="color:#5a7a72">Guardian</p><p class="font-medium">Maria Santos</p></div>
+        <div><p style="color:#5a7a72">Contact</p><p class="font-medium">+63 912 345 6789</p></div>
+        <div><p style="color:#5a7a72">Service</p><p class="font-medium">ABA Therapy</p></div>
+        <div><p style="color:#5a7a72">Enrollment Fee</p><p class="font-medium">₱1,500 / session</p></div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-xs" style="border:1.5px solid #c0392b;color:#c0392b;background:transparent" onclick="closeModal('modalViewEnrollment')">Reject</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalViewEnrollment')">Approve Enrollment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Student Modal -->
+<div id="modalAddStudent" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalAddStudent')">
+  <div class="modal-box modal-lg">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Add New Student</h2>
+      <button onclick="closeModal('modalAddStudent')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-5">
+        <div>
+          <h3 class="text-h4 mb-4 section-header-bar">Personal Details</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5"><label class="text-sm2 font-medium">First Name <span style="color:#c0392b">*</span></label><input class="input" placeholder="e.g. Juan" /></div>
+            <div class="space-y-1.5"><label class="text-sm2 font-medium">Last Name <span style="color:#c0392b">*</span></label><input class="input" placeholder="e.g. Dela Cruz" /></div>
+            <div class="space-y-1.5"><label class="text-sm2 font-medium">Date of Birth <span style="color:#c0392b">*</span></label><input class="input" type="date" /></div>
+            <div class="space-y-1.5"><label class="text-sm2 font-medium">Gender</label><select class="select"><option value="">Select Gender</option><option>Male</option><option>Female</option></select></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-h4 mb-4 section-header-bar">Service Assignment</h3>
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Assign to Service <span style="color:#c0392b">*</span></label>
+            <select class="select"><option value="">Select Service</option><option>ABA Therapy</option><option>Playgroup Class</option></select></div>
+        </div>
+        <div>
+          <h3 class="text-h4 mb-4 section-header-bar">Guardian Information</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5"><label class="text-sm2 font-medium">Guardian Name</label><input class="input" placeholder="Primary Contact" /></div>
+            <div class="space-y-1.5"><label class="text-sm2 font-medium">Contact Number</label><input class="input" placeholder="+63 9XX XXX XXXX" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalAddStudent')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalAddStudent')">Save Student Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Appointment Modal -->
+<div id="modalAddAppointment" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalAddAppointment')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Schedule New Appointment</h2>
+      <button onclick="closeModal('modalAddAppointment')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-4">
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Service Type <span style="color:#c0392b">*</span></label>
+          <select class="select" id="appt-service-select" onchange="updateApptFields(this.value)">
+            <option value="">Select Service</option>
+            <option value="aba">ABA Therapy</option>
+            <option value="playgroup">Playgroup Class</option>
+          </select>
+        </div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Select Student</label><input class="input" placeholder="Search student name..." /></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Date</label><input class="input" type="date" /></div>
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Time</label><input class="input" type="time" /></div>
+        </div>
+        <div class="space-y-1.5" id="appt-staff-row"><label class="text-sm2 font-medium">Assigned Staff</label>
+          <select class="select" id="appt-staff-select">
+            <option>Dr. Santos – ABA Therapist</option>
+            <option>Dr. Mendoza – ABA Therapist</option>
+            <option>Ms. Rivera – Playgroup Teacher</option>
+          </select>
+        </div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Notes (Optional)</label>
+          <textarea class="textarea" rows="3" placeholder="Any special instructions or focus areas..."></textarea></div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalAddAppointment')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalAddAppointment')">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log Session Modal -->
+<div id="modalLogSession" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalLogSession')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Log Session</h2>
+      <button onclick="closeModal('modalLogSession')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-4">
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Service Type <span style="color:#c0392b">*</span></label>
+          <select class="select" onchange="toggleSessionFields(this.value)">
+            <option value="">Select Service</option>
+            <option value="aba">ABA Therapy</option>
+            <option value="playgroup">Playgroup Class</option>
+          </select>
+        </div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Student</label>
+          <select class="select"><option value="">Select Student</option><option>Mateo Reyes (ABA Therapy)</option><option>Isabella Garcia (ABA Therapy)</option><option>Sofia Cruz (Playgroup Class)</option><option>Elijah Torres (Playgroup Class)</option></select></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Date</label><input class="input" type="date" value="2025-10-25" /></div>
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Duration (mins)</label><input class="input" type="number" value="60" /></div>
+        </div>
+        <!-- ABA-specific fields -->
+        <div id="session-aba-fields">
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Session Goals Addressed</label>
+            <textarea class="textarea" rows="3" placeholder="e.g., Improved joint attention, completed 3-step instructions..."></textarea></div>
+          <div class="space-y-1.5 mt-3"><label class="text-sm2 font-medium">Behavioral Observations</label>
+            <textarea class="textarea" rows="3" placeholder="Notes on compliance, maladaptive behaviors, etc."></textarea></div>
+        </div>
+        <!-- Playgroup-specific fields -->
+        <div id="session-playgroup-fields" style="display:none">
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Activities Conducted</label>
+            <textarea class="textarea" rows="3" placeholder="e.g., Art & Craft, Story Time, Music & Movement..."></textarea></div>
+          <div class="space-y-1.5 mt-3"><label class="text-sm2 font-medium">Social Observations</label>
+            <textarea class="textarea" rows="3" placeholder="Notes on participation, peer interaction, focus..."></textarea></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalLogSession')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalLogSession')">Save Session Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- Record Payment Modal -->
+<div id="modalRecordPayment" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalRecordPayment')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Record Cash Payment</h2>
+      <button onclick="closeModal('modalRecordPayment')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-4">
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Service Type <span style="color:#c0392b">*</span></label>
+          <select class="select" onchange="updatePaymentPurpose(this.value)">
+            <option value="">Select Service</option>
+            <option value="aba">ABA Therapy</option>
+            <option value="playgroup">Playgroup Class</option>
+          </select>
+        </div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Student Name</label><input class="input" placeholder="Search student name..." /></div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Payment Purpose</label>
+          <select class="select" id="payment-purpose-select">
+            <option value="">Select purpose first (choose service above)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Amount Received (₱)</label><input class="input" type="number" placeholder="0.00" /></div>
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Date Received</label><input class="input" type="date" value="2025-10-25" /></div>
+        </div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Remarks</label><input class="input" placeholder="Optional notes for this payment..." /></div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalRecordPayment')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalRecordPayment')">Issue Receipt & Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Release Report Modal -->
+<div id="modalReleaseReport" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalReleaseReport')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Release Progress Report</h2>
+      <button onclick="closeModal('modalReleaseReport')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-5">
+        <div class="flex items-start gap-4 p-4 rounded-input" style="background:#f5f0e8">
+          <div class="w-10 h-10 rounded flex items-center justify-center flex-shrink-0" style="background:#fff"><i data-lucide="file-text" style="width:20px;height:20px;color:#102c26"></i></div>
+          <div>
+            <p class="font-medium">Mateo Reyes – ABA Therapy Monthly Progress.pdf</p>
+            <p class="text-sm2 mt-1" style="color:#5a7a72">Ready for final review. Clicking publish will notify the parent/guardian via email.</p>
+          </div>
+        </div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Add Note to Parent (Optional)</label>
+          <textarea class="textarea" rows="4" placeholder="Hi! Here is your child's progress report for this month..."></textarea></div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalReleaseReport')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalReleaseReport')">Confirm & Publish PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Service Modal (future configuration) -->
+<div id="modalAddService" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalAddService')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Add Service (Draft)</h2>
+      <button onclick="closeModal('modalAddService')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'">
+        <i data-lucide="x" style="width:20px;height:20px"></i>
+      </button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-sm2 font-medium">Service Name</label>
+            <input class="input" placeholder="e.g. ABA Therapy, Playgroup Class" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-sm2 font-medium">Service Status</label>
+            <select class="select">
+              <option>Active</option>
+              <option>Draft</option>
+              <option>Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-sm2 font-medium">Short Description</label>
+          <textarea class="textarea" rows="3" placeholder="e.g. Individual therapy sessions for behavioral development, or early childhood group class through structured play."></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-sm2 font-medium">Typical Students</label>
+            <input class="input" placeholder="e.g. 84" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-sm2 font-medium">Session Duration</label>
+            <input class="input" placeholder="e.g. 1hr, 2hrs" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-sm2 font-medium">No. of Staff</label>
+            <input class="input" placeholder="e.g. 3 therapists, 4 teachers" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-sm2 font-medium">Single Session Fee (optional)</label>
+            <input class="input" type="number" placeholder="e.g. 1500" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-sm2 font-medium">Package / Monthly Fee (optional)</label>
+            <input class="input" type="number" placeholder="e.g. 12000 or 4500" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-sm2 font-medium">Planned Package Sessions (optional)</label>
+          <input class="input" type="number" placeholder="e.g. 60" />
+        </div>
+
+        <p class="text-sm2" style="color:#5a7a72">
+          This form mirrors the details shown in the ABA Therapy and Playgroup Class cards. It is for future configuration only and does not yet save to a database.
+        </p>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalAddService')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalAddService')">Save Draft</button>
+    </div>
+  </div>
+</div>
+
+<!-- Role Permissions Modal -->
+<div id="modalRolePermissions" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalRolePermissions')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4" id="role-permissions-title">Edit Role Permissions</h2>
+      <button onclick="closeModal('modalRolePermissions')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'">
+        <i data-lucide="x" style="width:20px;height:20px"></i>
+      </button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <p class="text-sm2 mb-4" style="color:#5a7a72">
+        Toggle which areas this role can access. These controls are prepared for future backend wiring.
+      </p>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between py-2">
+          <div>
+            <p class="font-medium text-body">Manage Students & Enrollments</p>
+            <p class="text-sm2" style="color:#5a7a72">View, add, and update student records.</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="flex items-center justify-between py-2">
+          <div>
+            <p class="font-medium text-body">Therapy Sessions & Reports</p>
+            <p class="text-sm2" style="color:#5a7a72">Log sessions and create progress reports.</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="flex items-center justify-between py-2">
+          <div>
+            <p class="font-medium text-body">Payments & Finance</p>
+            <p class="text-sm2" style="color:#5a7a72">Record payments and view balances.</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="flex items-center justify-between py-2">
+          <div>
+            <p class="font-medium text-body">System Settings & Roles</p>
+            <p class="text-sm2" style="color:#5a7a72">Adjust configuration and manage other users.</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalRolePermissions')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalRolePermissions')">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- User Account Modal -->
+<div id="modalUserAccount" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalUserAccount')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4" id="user-account-title">New User Account</h2>
+      <button onclick="closeModal('modalUserAccount')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'">
+        <i data-lucide="x" style="width:20px;height:20px"></i>
+      </button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-4">
+        <div class="space-y-1.5">
+          <label class="text-sm2 font-medium">Full Name</label>
+          <input class="input" id="user-account-name" placeholder="e.g. Juan Dela Cruz" />
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-sm2 font-medium">Email Address</label>
+          <input class="input" id="user-account-email" type="email" placeholder="user@cambridgeshire.edu.ph" />
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-sm2 font-medium">Role</label>
+          <select class="select" id="user-account-role">
+            <option>Administrator</option>
+            <option>Therapist</option>
+            <option>Teacher</option>
+          </select>
+        </div>
+        <p class="text-sm2" style="color:#5a7a72">
+          This is a placeholder form for creating and editing accounts. Actual account creation and deletion will be connected to your backend later.
+        </p>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalUserAccount')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalUserAccount')">Save Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Calendar Event Modal -->
+<div id="modalAddEvent" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalAddEvent')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Add School Calendar Event</h2>
+      <button onclick="closeModal('modalAddEvent')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-4">
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Event Name <span style="color:#c0392b">*</span></label><input class="input" placeholder="e.g. Halloween Party" /></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Date <span style="color:#c0392b">*</span></label><input class="input" type="date" /></div>
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Event Type</label>
+            <select class="select"><option>Activity</option><option>Program</option><option>Meeting</option><option>No School</option><option>Holiday</option></select>
+          </div>
+        </div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Target Program</label>
+          <select class="select"><option>All Students</option><option>Playgroup Class Only</option><option>ABA Therapy Only</option></select>
+        </div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Description</label>
+          <textarea class="textarea" rows="3" placeholder="Brief description of the event..."></textarea></div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalAddEvent')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalAddEvent')">Save Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- Service Info Modal (ABA) -->
+<div id="modalServiceInfo" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalServiceInfo')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">ABA Therapy – Service Details</h2>
+      <button onclick="closeModal('modalServiceInfo')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-4">
+        <div class="p-4 rounded-input" style="background:#f5f0e8">
+          <p class="text-sm2" style="color:#5a7a72">Applied Behavior Analysis (ABA) is a scientific approach to understanding behavior. Our ABA program provides individualized therapy to children with autism and related developmental disorders.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-sm2">
+          <div><p style="color:#5a7a72">Session Type</p><p class="font-medium">1-on-1 Individual</p></div>
+          <div><p style="color:#5a7a72">Duration</p><p class="font-medium">1 hour per session</p></div>
+          <div><p style="color:#5a7a72">Single Session Fee</p><p class="font-medium">₱1,500</p></div>
+          <div><p style="color:#5a7a72">Package (10 sessions)</p><p class="font-medium">₱12,000 (save ₱3,000)</p></div>
+          <div><p style="color:#5a7a72">Active Therapists</p><p class="font-medium">Dr. Santos, Dr. Mendoza</p></div>
+          <div><p style="color:#5a7a72">Current Enrollment</p><p class="font-medium">84 students</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalServiceInfo')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Service Info Modal (Playgroup) -->
+<div id="modalServiceInfoPlaygroup" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalServiceInfoPlaygroup')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Playgroup Class – Service Details</h2>
+      <button onclick="closeModal('modalServiceInfoPlaygroup')" style="color:#5a7a72" onmouseenter="this.style.color='#c0392b'" onmouseleave="this.style.color='#5a7a72'"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-4">
+        <div class="p-4 rounded-input" style="background:#f5f0e8">
+          <p class="text-sm2" style="color:#5a7a72">The Playgroup Class is an early childhood program that combines structured play with social learning. Children develop language, motor, and social skills in a nurturing group environment.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-sm2">
+          <div><p style="color:#5a7a72">Session Type</p><p class="font-medium">Group Class</p></div>
+          <div><p style="color:#5a7a72">Duration</p><p class="font-medium">2 hours per session</p></div>
+          <div><p style="color:#5a7a72">Monthly Fee</p><p class="font-medium">₱4,500/month</p></div>
+          <div><p style="color:#5a7a72">Registration Fee</p><p class="font-medium">₱1,000 (one-time)</p></div>
+          <div><p style="color:#5a7a72">Schedule</p><p class="font-medium">Mon, Wed, Fri</p></div>
+          <div><p style="color:#5a7a72">Current Enrollment</p><p class="font-medium">44 students</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalServiceInfoPlaygroup')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Service Modal -->
+<div id="modalEditService" class="modal-overlay" style="display:none" onclick="handleOverlayClick(event,'modalEditService')">
+  <div class="modal-box modal-md">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid #d4c4aa">
+      <h2 class="text-h4">Edit Service Information</h2>
+      <button onclick="closeModal('modalEditService')" style="color:#5a7a72"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+    <div class="p-6 overflow-y-auto" style="max-height:65vh">
+      <div class="space-y-4">
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Service Name</label><input class="input" value="ABA Therapy" /></div>
+        <div class="space-y-1.5"><label class="text-sm2 font-medium">Description</label><textarea class="textarea" rows="3">Applied Behavior Analysis – Individual therapy sessions for behavioral development.</textarea></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Session Duration</label><input class="input" value="60 minutes" /></div>
+          <div class="space-y-1.5"><label class="text-sm2 font-medium">Single Session Fee (₱)</label><input class="input" type="number" value="1500" /></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 py-4" style="border-top:1px solid #d4c4aa;background:#f5f0e8;border-radius:0 0 12px 12px">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalEditService')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('modalEditService')">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ SCRIPTS ═══════════════════════════ -->
+<script>
+lucide.createIcons();
+
+function showPage(pageId, clickedEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const pg = document.getElementById('page-' + pageId);
+  if (pg) { pg.classList.add('active'); }
+  if (clickedEl) clickedEl.classList.add('active');
+  closeSidebar();
+  lucide.createIcons();
+}
+
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebar-overlay').style.display = 'block';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').style.display = 'none';
+}
+
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (m) { m.style.display = 'flex'; document.body.style.overflow = 'hidden'; lucide.createIcons(); }
+}
+function closeModal(id) {
+  const m = document.getElementById(id);
+  if (m) { m.style.display = 'none'; document.body.style.overflow = ''; }
+}
+function handleOverlayClick(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+      if (m.style.display !== 'none') { m.style.display = 'none'; document.body.style.overflow = ''; }
+    });
+  }
+});
+
+function setTab(el, groupId) {
+  el.closest('.flex').querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setSettingsTab(el, panelId) {
+  document.querySelectorAll('.settings-nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.settings-panel').forEach(p => p.style.display = 'none');
+  el.classList.add('active');
+  document.getElementById('settings-' + panelId).style.display = 'block';
+}
+
+/* Therapy session → progress tracking (1/60 style) */
+const therapyProgressCounts = {};
+
+function startTherapyProgress(studentName) {
+  if (!therapyProgressCounts[studentName]) {
+    therapyProgressCounts[studentName] = 0;
+  }
+  if (therapyProgressCounts[studentName] < 60) {
+    therapyProgressCounts[studentName] += 1;
+  }
+  updateTherapyProgressRow(studentName);
+
+  // Navigate to Progress Reports so admin sees the update
+  const reportsNav = document.querySelector('.nav-item[onclick*="reports"]');
+  showPage('reports', reportsNav);
+}
+
+function updateTherapyProgressRow(studentName) {
+  const tbody = document.getElementById('reports-tbody');
+  if (!tbody) return;
+
+  const currentCount = therapyProgressCounts[studentName] || 0;
+  const existingRow = tbody.querySelector('tr[data-student="' + studentName + '"]');
+  if (!existingRow) return;
+
+  const statusText = currentCount + '/60 sessions';
+
+  const sessionsCell = existingRow.querySelector('td[data-sessions-cell]');
+  if (sessionsCell) {
+    sessionsCell.textContent = statusText;
+  }
+
+  const sessionTableCell = document.querySelector('td[data-session-counter="' + studentName + '"]');
+  if (sessionTableCell) {
+    sessionTableCell.textContent = statusText;
+  }
+
+  lucide.createIcons();
+}
+
+/* Role Management helpers */
+function openRolePermissions(roleName) {
+  const titleEl = document.getElementById('role-permissions-title');
+  if (titleEl) titleEl.textContent = 'Edit Role Permissions – ' + roleName;
+  openModal('modalRolePermissions');
+}
+
+function openUserAccountModal(name, email, role) {
+  const titleEl = document.getElementById('user-account-title');
+  const nameEl = document.getElementById('user-account-name');
+  const emailEl = document.getElementById('user-account-email');
+  const roleEl = document.getElementById('user-account-role');
+
+  if (titleEl) titleEl.textContent = name ? 'Edit User Account' : 'New User Account';
+  if (nameEl) nameEl.value = name || '';
+  if (emailEl) emailEl.value = email || '';
+  if (roleEl && role) roleEl.value = role;
+
+  openModal('modalUserAccount');
+}
+
+function handleDeleteUserAccount(name) {
+  alert('This will remove access for: ' + name + ' (feature to be wired later).');
+}
+
+/* Service card selection in enrollment modal */
+function selectService(selectedId, otherId) {
+  document.getElementById(selectedId).classList.add('selected');
+  document.getElementById(otherId).classList.remove('selected');
+}
+
+/* Session modal - toggle ABA vs Playgroup fields */
+function toggleSessionFields(value) {
+  const abaFields = document.getElementById('session-aba-fields');
+  const pgFields = document.getElementById('session-playgroup-fields');
+  if (!abaFields || !pgFields) return;
+  if (value === 'aba') { abaFields.style.display = 'block'; pgFields.style.display = 'none'; }
+  else if (value === 'playgroup') { abaFields.style.display = 'none'; pgFields.style.display = 'block'; }
+  else { abaFields.style.display = 'block'; pgFields.style.display = 'none'; }
+}
+
+/* Payment modal - update purpose options based on service */
+function updatePaymentPurpose(value) {
+  const sel = document.getElementById('payment-purpose-select');
+  if (!sel) return;
+  sel.innerHTML = '';
+  if (value === 'aba') {
+    ['Single Therapy Session (₱1,500)','10-Session Package (₱12,000)','Initial Assessment Fee'].forEach(o => {
+      const opt = document.createElement('option'); opt.textContent = o; sel.appendChild(opt);
+    });
+  } else if (value === 'playgroup') {
+    ['Monthly Tuition (₱4,500)','Registration Fee (₱1,000)','Activity Materials Fee'].forEach(o => {
+      const opt = document.createElement('option'); opt.textContent = o; sel.appendChild(opt);
+    });
+  } else {
+    const opt = document.createElement('option'); opt.textContent = 'Select purpose first (choose service above)'; sel.appendChild(opt);
+  }
+}
+
+/* Appointment modal - filter staff by service */
+function updateApptFields(value) {
+  const staffSelect = document.getElementById('appt-staff-select');
+  if (!staffSelect) return;
+  staffSelect.innerHTML = '';
+  if (value === 'aba') {
+    ['Dr. Santos – ABA Therapist','Dr. Mendoza – ABA Therapist'].forEach(o => {
+      const opt = document.createElement('option'); opt.textContent = o; staffSelect.appendChild(opt);
+    });
+  } else if (value === 'playgroup') {
+    ['Ms. Rivera – Playgroup Teacher','Ms. Lim – Playgroup Teacher'].forEach(o => {
+      const opt = document.createElement('option'); opt.textContent = o; staffSelect.appendChild(opt);
+    });
+  } else {
+    ['Dr. Santos – ABA Therapist','Dr. Mendoza – ABA Therapist','Ms. Rivera – Playgroup Teacher'].forEach(o => {
+      const opt = document.createElement('option'); opt.textContent = o; staffSelect.appendChild(opt);
+    });
+  }
+}
+
+/* Logout handler */
+function handleLogout() {
+  if (confirm('Are you sure you want to logout?')) {
+    alert('Logout recorded in activity log. Redirecting to login...');
+  }
+}
+
+/* Calendar */
+(function buildCalendar() {
+  const container = document.getElementById('calendarDays');
+  if (!container) return;
+  const eventDays = [7, 14, 22, 25, 26, 28, 31];
+  for (let i = 1; i <= 31; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day' + (i === 25 ? ' today' : (eventDays.includes(i) ? ' has-event' : ''));
+    d.textContent = i;
+    container.appendChild(d);
+  }
+})();
+
+/* Charts */
+window.addEventListener('load', function() {
+  const eCtx = document.getElementById('enrollmentChart');
+  if (eCtx) {
+    new Chart(eCtx, {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [
+          {
+            label: 'ABA Therapy',
+            data: [30, 36, 45, 50, 62, 70],
+            borderColor: '#c8a96e',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#c8a96e',
+            pointRadius: 4,
+            fill: false,
+            tension: 0.4,
+          },
+          {
+            label: 'Playgroup Class',
+            data: [15, 16, 23, 24, 27, 32],
+            borderColor: '#2d6a4f',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#2d6a4f',
+            pointRadius: 4,
+            fill: false,
+            tension: 0.4,
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: true, position: 'top', labels: { color: '#102c26', font: { family: 'Inter', size: 12 }, padding: 14, boxWidth: 12 } },
+          tooltip: { backgroundColor: '#fff', titleColor: '#102c26', bodyColor: '#5a7a72', borderColor: '#d4c4aa', borderWidth: 1, padding: 10, cornerRadius: 8 }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#5a7a72', font: { family: 'Inter', size: 12 } }, border: { display: false } },
+          y: { grid: { color: '#f0e8dc' }, ticks: { color: '#5a7a72', font: { family: 'Inter', size: 12 } }, border: { display: false } }
+        }
+      }
+    });
+  }
+
+  const pCtx = document.getElementById('programChart');
+  if (pCtx) {
+    new Chart(pCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['ABA Therapy','Playgroup Class'],
+        datasets: [{
+          data: [84, 44],
+          backgroundColor: ['#c8a96e','#2d6a4f'],
+          borderWidth: 3, borderColor: '#fff',
+          hoverOffset: 8,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#102c26', font: { family: 'Inter', size: 13 }, padding: 16, boxWidth: 14, boxHeight: 14 } },
+          tooltip: { backgroundColor: '#fff', titleColor: '#102c26', bodyColor: '#5a7a72', borderColor: '#d4c4aa', borderWidth: 1, padding: 10, cornerRadius: 8 }
+        }
+      }
+    });
+  }
+
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cambridgeshire International Preschool Cavite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      color: #102c26;
+      overflow-x: hidden;
+    }
+
+    .fade-in { animation: fadeUp 0.7s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounceArrow {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .hero-btn-primary {
+      background: #f7e7ce; color: #102c26; border: none;
+      padding: 14px 32px; border-radius: 8px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-btn-primary:hover { background: #e8d0a8; transform: translateY(-2px); }
+
+    .hero-btn-secondary {
+      background: transparent; color: #f7e7ce; border: 2px solid #f7e7ce;
+      padding: 12px 30px; border-radius: 8px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px;
+      transition: all 0.2s;
+    }
+    .hero-btn-secondary:hover { background: rgba(247,231,206,0.15); transform: translateY(-2px); }
+
+    .program-card {
+      background: #fff; border-radius: 12px; padding: 28px 24px;
+      border: 1px solid #d4c4aa; border-top: 4px solid #f7e7ce;
+      transition: box-shadow 0.2s, transform 0.2s;
+      box-shadow: 0 4px 24px rgba(16,44,38,0.07);
+    }
+    .program-card:hover { box-shadow: 0 8px 32px rgba(16,44,38,0.14); transform: translateY(-4px); }
+
+    .pkg-card {
+      border-radius: 12px; padding: 32px 28px;
+      border: 1px solid #d4c4aa;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(16,44,38,0.15); }
+    .pkg-highlight {
+      background: #102c26; color: #f7e7ce;
+      box-shadow: 0 8px 40px rgba(16,44,38,0.25);
+      border-color: #102c26;
+    }
+    .pkg-normal { background: #fff; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 40px; height: 70px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent;
+      box-shadow: none;
+      transition: all 0.3s;
+    }
+    .nav-scrolled {
+      background: #fff;
+      box-shadow: 0 2px 16px rgba(16,44,38,0.10);
+    }
+
+    .brand-circle {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #f7e7ce;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s;
+    }
+    .nav-scrolled .brand-circle { background: #102c26; }
+
+    .brand-initials {
+      font-family: 'Poppins',sans-serif; font-weight: 700; font-size: 16px;
+      color: #102c26;
+      transition: color 0.3s;
+    }
+    .nav-scrolled .brand-initials { color: #f7e7ce; }
+
+    .brand-title {
+      font-family: 'Poppins',sans-serif; font-weight: 700; font-size: 13px;
+      color: #fff; line-height: 1.2;
+      transition: color 0.3s;
+    }
+    .brand-subtitle {
+      font-family: 'Inter',sans-serif; font-size: 10px;
+      color: #f7e7ce; line-height: 1;
+      transition: color 0.3s;
+    }
+    .nav-scrolled .brand-title { color: #102c26; }
+    .nav-scrolled .brand-subtitle { color: #5a7a72; }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 500;
+      color: #f7e7ce; text-decoration: none; cursor: pointer;
+      padding: 4px 0; border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-scrolled .nav-link { color: #102c26; }
+    .nav-link:hover { border-color: currentColor; }
+
+    .enroll-btn {
+      background: #102c26; color: #f7e7ce;
+      padding: 10px 24px; border-radius: 8px; border: none;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .enroll-btn:hover { background: #1a3d35; }
+
+    .cta-register {
+      background: #102c26; color: #f7e7ce;
+      padding: 13px 28px; border-radius: 8px; border: none;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px;
+      cursor: pointer; transition: all 0.2s; width: 100%; margin-top: 16px;
+    }
+    .cta-register:hover { background: #1a3d35; transform: translateY(-1px); }
+
+    .cta-register-champagne {
+      background: #f7e7ce; color: #102c26;
+      padding: 13px 28px; border-radius: 8px; border: none;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px;
+      cursor: pointer; transition: all 0.2s; width: 100%; margin-top: 16px;
+    }
+    .cta-register-champagne:hover { background: #e8d0a8; transform: translateY(-1px); }
+
+    .check-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .check-icon {
+      color: #c8a96e; font-size: 16px; margin-top: 1px; flex-shrink: 0;
+    }
+
+    .section-eyebrow {
+      font-family: 'Inter', sans-serif; font-style: italic;
+      color: #5a7a72; font-size: 14px; letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      color: #102c26; line-height: 1.2;
+    }
+
+    .badge {
+      display: inline-block; font-family: 'Inter', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; padding: 4px 12px;
+      border-radius: 20px; margin-bottom: 16px;
+    }
+
+    .mobile-menu {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(16,44,38,0.97); z-index: 999;
+      display: none; flex-direction: column; align-items: center;
+      justify-content: center; gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-nav-link {
+      font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 600;
+      color: #f7e7ce; cursor: pointer; text-decoration: none;
+    }
+
+    .hamburger {
+      display: none;
+      background: none; border: none;
+      cursor: pointer; color: #fff; font-size: 26px;
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav { display: none !important; }
+      .hero-title { font-size: 32px !important; }
+      .hero-sub { font-size: 16px !important; }
+      .hero-btns { flex-direction: column !important; align-items: stretch !important; }
+      .programs-grid { grid-template-columns: 1fr !important; }
+      .packages-grid { grid-template-columns: 1fr !important; }
+      .why-grid { grid-template-columns: 1fr !important; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .cta-section-btns { flex-direction: column !important; }
+      .therapy-grid { grid-template-columns: 1fr !important; }
+      .contact-grid { grid-template-columns: 1fr !important; }
+      .footer-grid { grid-template-columns: 1fr 1fr !important; }
+      .steps-grid { grid-template-columns: repeat(2,1fr) !important; }
+      .hamburger { display: block !important; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr !important; }
+      .steps-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+  <div style="overflow-x: hidden;">
+    <!-- NAVBAR -->
+    <nav id="mainNav" class="nav">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="assets/cambridge-logo.jpg" alt="Cambridgeshire" style="width: 44px; height: 44px; object-fit: contain;">
+        <div>
+          <div class="brand-title">Cambridgeshire</div>
+          <div class="brand-subtitle">International Preschool</div>
+        </div>
+      </div>
+
+      <div class="desktop-nav" style="display: flex; gap: 32px;">
+        <span class="nav-link" data-target="home">Home</span>
+        <span class="nav-link" data-target="programs">Programs</span>
+        <span class="nav-link" data-target="therapy">Therapy</span>
+        <span class="nav-link" data-target="packages">Packages</span>
+        <span class="nav-link" data-target="contact">Contact</span>
+      </div>
+
+      <div class="desktop-nav" style="display: flex;">
+        <a href="index.html" target="_blank"><button class="enroll-btn" data-target="packages">Enroll Now</button></a>
+      </div>
+
+      <button id="hamburgerBtn" class="hamburger">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="mobile-menu">
+      <button id="closeMenuBtn" style="
+        position: absolute; top: 24px; right: 32px; background: none;
+        border: none; color: #f7e7ce; font-size: 32px; cursor: pointer;
+      ">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="mobile-nav-link" data-target="home">Home</span>
+      <span class="mobile-nav-link" data-target="programs">Programs</span>
+      <span class="mobile-nav-link" data-target="therapy">Therapy</span>
+      <span class="mobile-nav-link" data-target="packages">Packages</span>
+      <span class="mobile-nav-link" data-target="contact">Contact</span>
+      <button class="hero-btn-primary" data-target="packages">
+        Enroll Now
+      </button>
+    </div>
+
+    <!-- HERO -->
+    <section id="home" style="
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #102c26 0%, #1a4a3a 50%, #0d2420 100%);
+      text-align: center; padding: 100px 24px 60px; overflow: hidden;
+    ">
+      <div style="
+        position: absolute; inset: 0; opacity: 0.06;
+        background-image:
+          radial-gradient(circle at 25% 25%, #f7e7ce 0%, transparent 50%),
+          radial-gradient(circle at 75% 75%, #c8a96e 0%, transparent 50%);
+      "></div>
+
+      <div style="position: relative; z-index: 1; max-width: 760px;" class="fade-in">
+        <p class="section-eyebrow" style="color: #c8a96e; font-style: italic; font-size: 16px; margin-bottom: 16px;">
+          Nurturing Young Minds in Cavite
+        </p>
+        <h1 class="hero-title" style="
+          font-family: 'Poppins',sans-serif; font-weight: 800; font-size: 58px;
+          color: #fff; line-height: 1.15; margin-bottom: 20px;
+        ">
+          Where Every Child's<br />
+          <span style="color: #f7e7ce;">Journey Begins</span>
+        </h1>
+        <p class="hero-sub" style="
+          font-family: 'Inter',sans-serif; font-size: 18px; color: rgba(247,231,206,0.85);
+          margin-bottom: 40px; line-height: 1.7;
+        ">
+          Cambridgeshire International Preschool Cavite — a center of excellence in early childhood education,
+          specialized therapy, and holistic child development.
+        </p>
+        <div class="hero-btns" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="index.html" target="_blank"><button class="hero-btn-primary" data-target="home">Register Here</button></a>
+          <a href="index.html" target="_blank"><button class="hero-btn-secondary" data-target="home">Book for Appointment</button></a>
+        </div>
+      </div>
+
+      <!-- Bouncing scroll arrow -->
+      <div style="
+        position: absolute; bottom: 32px; left: 50%;
+        animation: bounceArrow 1.8s ease-in-out infinite;
+        cursor: pointer; font-size: 22px; color: rgba(247,231,206,0.5);
+        transform: translateX(-50%);
+      " data-target="programs">
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section id="stats" style="background: #f7e7ce; padding: 48px 24px;">
+      <div class="stats-grid" style="
+        max-width: 900px; margin: 0 auto;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center;
+      ">
+        <div>
+          <div class="stat-number" data-target="500" data-suffix="+"
+            style="font-family: 'Poppins',sans-serif; font-weight: 800; font-size: 40px; color: #102c26;">
+            0+
+          </div>
+          <div style="font-family: 'Inter',sans-serif; font-size: 13px; color: #5a7a72; margin-top: 4px;">Graduates</div>
+        </div>
+        <div>
+          <div class="stat-number" data-target="15" data-suffix="+"
+            style="font-family: 'Poppins',sans-serif; font-weight: 800; font-size: 40px; color: #102c26;">
+            0+
+          </div>
+          <div style="font-family: 'Inter',sans-serif; font-size: 13px; color: #5a7a72; margin-top: 4px;">Years of Excellence</div>
+        </div>
+        <div>
+          <div class="stat-number" data-target="30" data-suffix="+"
+            style="font-family: 'Poppins',sans-serif; font-weight: 800; font-size: 40px; color: #102c26;">
+            0+
+          </div>
+          <div style="font-family: 'Inter',sans-serif; font-size: 13px; color: #5a7a72; margin-top: 4px;">Certified Educators</div>
+        </div>
+        <div>
+          <div class="stat-number" data-target="98" data-suffix="%"
+            style="font-family: 'Poppins',sans-serif; font-weight: 800; font-size: 40px; color: #102c26;">
+            0%
+          </div>
+          <div style="font-family: 'Inter',sans-serif; font-size: 13px; color: #5a7a72; margin-top: 4px;">Parent Satisfaction</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs" style="background: #fff; padding: 80px 24px;">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <p class="section-eyebrow" style="text-align: center;">What We Offer</p>
+        <h2 class="section-title" style="font-size: 38px; text-align: center; margin-bottom: 8px;">Our Programs</h2>
+        <p style="font-family: 'Inter',sans-serif; color: #5a7a72; text-align: center; margin-bottom: 48px; font-size: 16px;">
+          Enhanced learning pathways for every stage of early childhood
+        </p>
+
+        <div class="programs-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+
+          <!-- Preparatory -->
+          <div class="program-card">
+            <div style="font-size: 36px; margin-bottom: 14px;">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3 style="font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 4px;">Playgroup Class</h3>
+            <div style="font-family: 'Inter',sans-serif; font-size: 12px; color: #c8a96e; font-weight: 600; margin-bottom: 10px;">Ages 5–6</div>
+            <p style="font-family: 'Inter',sans-serif; color: #5a7a72; font-size: 14px; line-height: 1.7;">
+              Bridging preschool and formal schooling with structured, engaging curriculum.
+            </p>
+            <div style="
+              margin-top: 16px; color: #102c26; font-family: 'Poppins',sans-serif;
+              font-size: 13px; font-weight: 600; cursor: pointer;
+            " data-target="packages">Learn More &rarr;</div>
+          </div>
+
+          <!-- ABA Therapy -->
+          <div class="program-card">
+            <div style="font-size: 36px; margin-bottom: 14px;">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 style="font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 4px;">ABA Therapy</h3>
+            <div style="font-family: 'Inter',sans-serif; font-size: 12px; color: #c8a96e; font-weight: 600; margin-bottom: 10px;">All Ages</div>
+            <p style="font-family: 'Inter',sans-serif; color: #5a7a72; font-size: 14px; line-height: 1.7;">
+              Evidence-based Applied Behavior Analysis therapy for each child's journey.
+            </p>
+            <div style="
+              margin-top: 16px; color: #102c26; font-family: 'Poppins',sans-serif;
+              font-size: 13px; font-weight: 600; cursor: pointer;
+            " data-target="packages">Learn More &rarr;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CAMBRIDGESHIRE -->
+    <section style="background: #f5f0e8; padding: 80px 24px;">
+      <div class="why-grid" style="
+        max-width: 1100px; margin: 0 auto;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      ">
+        <div>
+          <p class="section-eyebrow">Why Choose Us</p>
+          <h2 class="section-title" style="font-size: 36px; margin-bottom: 20px;">
+            A Holistic Approach to Early Education
+          </h2>
+          <p style="font-family: 'Inter',sans-serif; color: #5a7a72; margin-bottom: 28px; line-height: 1.8;">
+            We believe every child deserves a personalized, joyful start in life. Our programs
+            blend academic rigor with therapeutic support for whole-child development.
+          </p>
+
+          <div class="check-item">
+            <span class="check-icon"><i class="fa-solid fa-star"></i></span>
+            <span style="font-family: 'Inter',sans-serif; color: #102c26; font-size: 15px;">
+              Internationally-aligned curriculum for early learners
+            </span>
+          </div>
+          <div class="check-item">
+            <span class="check-icon"><i class="fa-solid fa-user-nurse"></i></span>
+            <span style="font-family: 'Inter',sans-serif; color: #102c26; font-size: 15px;">
+              Certified therapy specialists on-site daily
+            </span>
+          </div>
+          <div class="check-item">
+            <span class="check-icon"><i class="fa-solid fa-shield-heart"></i></span>
+            <span style="font-family: 'Inter',sans-serif; color: #102c26; font-size: 15px;">
+              Inclusive, safe, and nurturing campus in Cavite
+            </span>
+          </div>
+          <div class="check-item">
+            <span class="check-icon"><i class="fa-solid fa-seedling"></i></span>
+            <span style="font-family: 'Inter',sans-serif; color: #102c26; font-size: 15px;">
+              Holistic approach combining education and therapy
+            </span>
+          </div>
+
+          <button class="enroll-btn" style="margin-top: 28px; padding: 13px 28px; font-size: 15px;" data-target="packages">
+            Discover Our Approach
+          </button>
+        </div>
+
+        <div style="
+          background: linear-gradient(135deg, #102c26 0%, #1a4a3a 100%);
+          border-radius: 16px; padding: 40px; color: #f7e7ce;
+          display: flex; flex-direction: column; gap: 20px;
+        ">
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="font-size: 28px; flex-shrink: 0;">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <div style="font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 2px;">
+                Academic Excellence
+              </div>
+              <div style="font-family: 'Inter',sans-serif; font-size: 13px; opacity: 0.75;">
+                Internationally-aligned curriculum
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="font-size: 28px; flex-shrink: 0;">
+              <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <div>
+              <div style="font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 2px;">
+                Therapy Integration
+              </div>
+              <div style="font-family: 'Inter',sans-serif; font-size: 13px; opacity: 0.75;">
+                On-site certified specialists
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="font-size: 28px; flex-shrink: 0;">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div>
+              <div style="font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 2px;">
+                Safe Environment
+              </div>
+              <div style="font-family: 'Inter',sans-serif; font-size: 13px; opacity: 0.75;">
+                Nurturing, inclusive campus
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="font-size: 28px; flex-shrink: 0;">
+              <i class="fa-solid fa-people-group"></i>
+            </div>
+            <div>
+              <div style="font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 2px;">
+                Family Partnership
+              </div>
+              <div style="font-family: 'Inter',sans-serif; font-size: 13px; opacity: 0.75;">
+                Active parent involvement
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" style="background: #fff; padding: 80px 24px;">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <p class="section-eyebrow" style="text-align: center;">Registration Deals</p>
+        <h2 class="section-title" style="font-size: 38px; text-align: center; margin-bottom: 8px;">Choose Your Package</h2>
+        <p style="font-family: 'Inter',sans-serif; color: #5a7a72; text-align: center; margin-bottom: 48px; font-size: 16px;">
+          Transparent pricing for every family's needs
+        </p>
+
+        <div class="packages-grid" style="display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap: 28px; justify-content: center;">
+          <!-- Starter -->
+          <div class="pkg-card pkg-normal">
+            <span class="badge" style="background: #f7e7ce; color: #102c26;">
+              Basic
+            </span>
+            <h3 style="
+              font-family: 'Poppins',sans-serif; font-weight: 700; font-size: 24px;
+              color: #102c26; margin-bottom: 4px;
+            ">
+              Playgroup Class
+            </h3>
+            <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 24px;">
+              <span style="
+                font-family: 'Poppins',sans-serif; font-weight: 800; font-size: 36px;
+                color: #102c26;
+              ">₱8,500</span>
+              <span style="
+                font-family: 'Inter',sans-serif;
+                color: #5a7a72; font-size: 14px;
+              ">/ month</span>
+            </div>
+            <div style="border-top: 1px solid #d4c4aa; padding-top: 20px;">
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: #5a7a72; line-height: 1.5;">
+                  Playgroup Class enrollment
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: #5a7a72; line-height: 1.5;">
+                  Standard curriculum access
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: #5a7a72; line-height: 1.5;">
+                  Monthly progress report
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: #5a7a72; line-height: 1.5;">
+                  Parent-teacher consultation (1x/month)
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: #5a7a72; line-height: 1.5;">
+                  School materials included
+                </span>
+              </div>
+            </div>
+            <a href="index.html" target="_blank"><button class="cta-register" data-target="packages">Register Here</button></a>
+          </div>
+
+          <!-- Scholar (Most Popular) -->
+          <div class="pkg-card pkg-highlight">
+            <div style="
+              position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+              background: #c8a96e; color: #102c26; padding: 4px 20px;
+              border-radius: 0 0 8px 8px; font-family: 'Poppins',sans-serif;
+              font-weight: 700; font-size: 11px; letter-spacing: 1px;
+            ">
+              <i class="fa-solid fa-star"></i> MOST POPULAR
+            </div>
+            <span class="badge" style="background: rgba(247,231,206,0.15); color: #f7e7ce; margin-top: 16px;">
+              Scholar
+            </span>
+            <h3 style="
+              font-family: 'Poppins',sans-serif; font-weight: 700; font-size: 24px;
+              color: #f7e7ce; margin-bottom: 4px;
+            ">
+              ABA Therapy Class
+            </h3>
+            <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 24px;">
+              <span style="
+                font-family: 'Poppins',sans-serif; font-weight: 800; font-size: 36px;
+                color: #f7e7ce;
+              ">₱14,500</span>
+              <span style="
+                font-family: 'Inter',sans-serif;
+                color: rgba(247,231,206,0.65); font-size: 14px;
+              ">/ month</span>
+            </div>
+            <div style="border-top: 1px solid rgba(247,231,206,0.2); padding-top: 20px;">
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: rgba(247,231,206,0.85); line-height: 1.5;">
+                  Full preschool enrollment (any program)
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: rgba(247,231,206,0.85); line-height: 1.5;">
+                  Priority class placement
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: rgba(247,231,206,0.85); line-height: 1.5;">
+                  Bi-weekly progress reports
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: rgba(247,231,206,0.85); line-height: 1.5;">
+                  Parent consultations (4x/month)
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: rgba(247,231,206,0.85); line-height: 1.5;">
+                  Learning kits &amp; activity materials
+                </span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;">
+                <span style="color: #c8a96e; font-size: 14px; flex-shrink: 0; margin-top: 2px;">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span style="font-family: 'Inter',sans-serif; font-size: 14px; color: rgba(247,231,206,0.85); line-height: 1.5;">
+                  Access to school events &amp; workshops
+                </span>
+              </div>
+            </div>
+            <a href="index.html" target="_blank"><button class="cta-register-champagne" data-target="packages">Register Here</button></a>
+          </div>  
+        </div>
+      </div>
+    </section>
+
+    <!-- THERAPY SERVICES -->
+    <section id="therapy" style="background: #102c26; padding: 80px 24px;">
+      <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+        <p style="font-family: 'Inter',sans-serif; font-style: italic; color: #c8a96e; margin-bottom: 12px;">
+          Specialized Care
+        </p>
+        <h2 style="font-family: 'Poppins',sans-serif; font-weight: 700; font-size: 38px; color: #fff; margin-bottom: 16px;">
+          Therapy Programs
+        </h2>
+        <p style="font-family: 'Inter',sans-serif; color: rgba(247,231,206,0.75); margin-bottom: 48px; font-size: 16px;">
+          Expert-led therapeutic support integrated with daily learning
+        </p>
+
+        <div class="therapy-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+          <div style="
+            background: rgba(247,231,206,0.08); border-radius: 12px; padding: 28px;
+            border: 1px solid rgba(247,231,206,0.15);
+          ">
+            <div style="font-size: 36px; margin-bottom: 14px;">
+              <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <h3 style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; color: #f7e7ce;
+              font-size: 17px; margin-bottom: 10px;
+            ">
+              ABA Therapy
+            </h3>
+            <p style="font-family: 'Inter',sans-serif; color: rgba(247,231,206,0.65); font-size: 14px; line-height: 1.7;">
+              Applied Behavior Analysis for skill-building and behavioral development.
+            </p>
+          </div>
+
+          <div style="
+            background: rgba(247,231,206,0.08); border-radius: 12px; padding: 28px;
+            border: 1px solid rgba(247,231,206,0.15);
+          ">
+            <div style="font-size: 36px; margin-bottom: 14px;">
+              <i class="fa-solid fa-comment-dots"></i>
+            </div>
+            <h3 style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; color: #f7e7ce;
+              font-size: 17px; margin-bottom: 10px;
+            ">
+              Speech &amp; Language
+            </h3>
+            <p style="font-family: 'Inter',sans-serif; color: rgba(247,231,206,0.65); font-size: 14px; line-height: 1.7;">
+              Communication support from certified speech-language pathologists.
+            </p>
+          </div>
+
+          <div style="
+            background: rgba(247,231,206,0.08); border-radius: 12px; padding: 28px;
+            border: 1px solid rgba(247,231,206,0.15);
+          ">
+            <div style="font-size: 36px; margin-bottom: 14px;">
+              <i class="fa-solid fa-child-reaching"></i>
+            </div>
+            <h3 style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; color: #f7e7ce;
+              font-size: 17px; margin-bottom: 10px;
+            ">
+              Occupational Therapy
+            </h3>
+            <p style="font-family: 'Inter',sans-serif; color: rgba(247,231,206,0.65); font-size: 14px; line-height: 1.7;">
+              Developing motor skills, sensory processing, and daily living skills.
+            </p>
+          </div>
+        </div>
+
+        <a href="index.html" target="_blank">
+          <button class="hero-btn-primary" style="margin-top: 40px;" data-target="therapy">
+          Book for Appointment
+        </button></a>
+      </div>
+    </section>
+
+    <!-- ENROLLMENT STEPS -->
+    <section style="background: #f5f0e8; padding: 80px 24px;">
+      <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <p class="section-eyebrow">Simple Process</p>
+        <h2 class="section-title" style="font-size: 36px; margin-bottom: 8px;">How to Enroll</h2>
+        <p style="font-family: 'Inter',sans-serif; color: #5a7a72; margin-bottom: 48px; font-size: 15px;">
+          Four simple steps to begin your child's journey
+        </p>
+        <div class="steps-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+          <div style="text-align: center;">
+            <div style="
+              width: 52px; height: 52px; border-radius: 50%; background: #102c26;
+              color: #f7e7ce; font-family: 'Poppins',sans-serif; font-weight: 700;
+              font-size: 16px; display: flex; align-items: center; justify-content: center;
+              margin: 0 auto 14px;
+            ">
+              01
+            </div>
+            <h4 style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 14px;
+              color: #102c26; margin-bottom: 6px;
+            ">
+              Guardian &amp; Student Info
+            </h4>
+            <p style="font-family: 'Inter',sans-serif; font-size: 13px; color: #5a7a72; line-height: 1.6;">
+              Fill out student and parent details
+            </p>
+          </div>
+          <div style="text-align: center;">
+            <div style="
+              width: 52px; height: 52px; border-radius: 50%; background: #102c26;
+              color: #f7e7ce; font-family: 'Poppins',sans-serif; font-weight: 700;
+              font-size: 16px; display: flex; align-items: center; justify-content: center;
+              margin: 0 auto 14px;
+            ">
+              02
+            </div>
+            <h4 style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 14px;
+              color: #102c26; margin-bottom: 6px;
+            ">
+              Pick &amp; Drop Auth
+            </h4>
+            <p style="font-family: 'Inter',sans-serif; font-size: 13px; color: #5a7a72; line-height: 1.6;">
+              Authorize persons for school pickup
+            </p>
+          </div>
+          <div style="text-align: center;">
+            <div style="
+              width: 52px; height: 52px; border-radius: 50%; background: #102c26;
+              color: #f7e7ce; font-family: 'Poppins',sans-serif; font-weight: 700;
+              font-size: 16px; display: flex; align-items: center; justify-content: center;
+              margin: 0 auto 14px;
+            ">
+              03
+            </div>
+            <h4 style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 14px;
+              color: #102c26; margin-bottom: 6px;
+            ">
+              Medical History
+            </h4>
+            <p style="font-family: 'Inter',sans-serif; font-size: 13px; color: #5a7a72; line-height: 1.6;">
+              Submit health background &amp; consents
+            </p>
+          </div>
+          <div style="text-align: center;">
+            <div style="
+              width: 52px; height: 52px; border-radius: 50%; background: #102c26;
+              color: #f7e7ce; font-family: 'Poppins',sans-serif; font-weight: 700;
+              font-size: 16px; display: flex; align-items: center; justify-content: center;
+              margin: 0 auto 14px;
+            ">
+              04
+            </div>
+            <h4 style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 14px;
+              color: #102c26; margin-bottom: 6px;
+            ">
+              ABA Assessment
+            </h4>
+            <p style="font-family: 'Inter',sans-serif; font-size: 13px; color: #5a7a72; line-height: 1.6;">
+              Conditional for therapy programs
+            </p>
+          </div>
+        </div>
+        <a href="index.html" target="_blank">
+          <button class="enroll-btn" style="margin-top: 40px; padding: 14px 36px; font-size: 15px;" data-target="">
+          Start Enrollment
+        </button>
+        </a>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section style="background: #f7e7ce; padding: 72px 24px; text-align: center;">
+      <h2 style="
+        font-family: 'Poppins',sans-serif; font-weight: 700; font-size: 36px;
+        color: #102c26; margin-bottom: 12px;
+      ">
+        Ready to Give Your Child the Best Start?
+      </h2>
+      <p style="
+        font-family: 'Inter',sans-serif; color: #5a7a72; font-size: 16px; margin-bottom: 32px;
+      ">
+        Join our growing community of families at Cambridgeshire International Preschool Cavite.
+      </p>
+      <div class="cta-section-btns" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="index.html" target="_blank"><button class="enroll-btn" style="padding: 14px 36px; font-size: 15px;" data-target="">
+          Enroll Now 
+        </button>
+        <a href="index.html" target="_blank"><button style="
+          background: transparent; color: #102c26; border: 2px solid #102c26;
+          padding: 12px 34px; border-radius: 8px; font-family: 'Poppins',sans-serif;
+          font-weight: 600; font-size: 15px; cursor: pointer;
+        " data-target="">
+          Book for Appointment
+        </button></a>
+      </div>
+    </section>
+
+    <!-- CONTACT + MAP -->
+    <section id="contact" style="background: #fff; padding: 80px 24px;">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <p class="section-eyebrow" style="text-align: center;">Get in Touch</p>
+        <h2 class="section-title" style="font-size: 36px; text-align: center; margin-bottom: 48px;">Contact Us</h2>
+        <div class="contact-grid" style="display: grid; grid-template-columns: 1fr; gap: 32px; align-items: flex-start;">
+          <div style="text-align: center;">
+            <h3 style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 20px;
+              margin-bottom: 20px; color: #102c26;
+            ">
+              Cambridgeshire International Preschool Cavite
+            </h3>
+
+            <div style="display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; justify-content: center;">
+              <span style="font-size: 20px;">
+                <i class="fa-solid fa-location-dot"></i>
+              </span>
+              <div>
+                <div style="
+                  font-family: 'Inter',sans-serif; font-weight: 600; font-size: 12px;
+                  color: #5a7a72; text-transform: uppercase; letter-spacing: 0.5px;
+                ">
+                  Address
+                </div>
+                <div style="font-family: 'Inter',sans-serif; font-size: 15px; color: #102c26;">
+                  Milagrosa Carmona, Cavite, Philippines
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; justify-content: center;">
+              <span style="font-size: 20px;">
+                <i class="fa-solid fa-phone"></i>
+              </span>
+              <div>
+                <div style="
+                  font-family: 'Inter',sans-serif; font-weight: 600; font-size: 12px;
+                  color: #5a7a72; text-transform: uppercase; letter-spacing: 0.5px;
+                ">
+                  Phone
+                </div>
+                <div style="font-family: 'Inter',sans-serif; font-size: 15px; color: #102c26;">
+                  +63 917 123 4567
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; justify-content: center;">
+              <span style="font-size: 20px;">
+                <i class="fa-solid fa-envelope"></i>
+              </span>
+              <div>
+                <div style="
+                  font-family: 'Inter',sans-serif; font-weight: 600; font-size: 12px;
+                  color: #5a7a72; text-transform: uppercase; letter-spacing: 0.5px;
+                ">
+                  Email
+                </div>
+                <div style="font-family: 'Inter',sans-serif; font-size: 15px; color: #102c26; text-align: center;">
+                  info@cambridgeshire.com
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; justify-content: center;">
+              <span style="font-size: 20px;">
+                <i class="fa-solid fa-clock"></i>
+              </span>
+              <div style="text-align: center;">
+                <div style="
+                  font-family: 'Inter',sans-serif; font-weight: 600; font-size: 12px;
+                  color: #5a7a72; text-transform: uppercase; letter-spacing: 0.5px;
+                ">
+                  Hours
+                </div>
+                <div style="font-family: 'Inter',sans-serif; font-size: 15px; color: #102c26; text-align: center;">
+                  Mon–Fri: 7:30 AM – 5:00 PM
+                </div>
+              </div>
+            </div>
+
+            <!-- Google Maps — Milagrosa Carmona, Cavite,-->
+            <div style="margin-top: 24px;">
+              <iframe
+                title="Cambridgeshire International Preschool Milagrosa Carmona, Cavite"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3866.062509394314!2d121.04656257587106!3d14.307800784176587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d7096616f22b%3A0x7feb7b708d41bd84!2sCAMBRIDGESHIRE%20INTERNATIONAL%20PRESCHOOL%20CARMONA%20CAVITE!5e0!3m2!1sen!2sph!4v1772734560695!5m2!1sen!2sph"
+                width="100%"
+                height="360"
+                style="border: 0; border-radius: 12px; box-shadow: 0 4px 24px rgba(16,44,38,0.12); display: block;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <p style="
+                font-family: 'Inter',sans-serif; font-size: 12px; color: #5a7a72;
+                text-align: center; margin-top: 8px;
+              ">
+                General Trias, Cavite, Philippines — Click to get directions
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background: #102c26; padding: 56px 40px 24px; color: #f7e7ce;">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <div class="footer-grid" style="
+          display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+          gap: 40px; margin-bottom: 24px;
+        ">
+          <div>
+            <div style="
+              font-family: 'Poppins',sans-serif; font-weight: 700; font-size: 18px;
+              margin-bottom: 8px;
+            ">
+              Cambridgeshire
+            </div>
+            <div style="
+              font-family: 'Inter',sans-serif; font-size: 12px;
+              color: rgba(247,231,206,0.6); margin-bottom: 12px;
+            ">
+              International Preschool Cavite
+            </div>
+            <p style="
+              font-family: 'Inter',sans-serif; font-size: 13px;
+              color: rgba(247,231,206,0.65); line-height: 1.8; max-width: 240px;
+            ">
+              Digital Enrollment &amp; Therapy Portal — nurturing young minds with excellence and care.
+            </p>
+          </div>
+
+          <div>
+            <div style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 14px;
+              margin-bottom: 16px; color: #c8a96e;
+            ">
+              Quick Links
+            </div>
+            <div
+              style="
+                font-family: 'Inter',sans-serif; font-size: 13px;
+                color: rgba(247,231,206,0.7); margin-bottom: 8px; cursor: pointer;
+              "
+              data-target="home"
+            >
+              Home
+            </div>
+            <div
+              style="
+                font-family: 'Inter',sans-serif; font-size: 13px;
+                color: rgba(247,231,206,0.7); margin-bottom: 8px; cursor: pointer;
+              "
+              data-target="programs"
+            >
+              Programs
+            </div>
+            <div
+              style="
+                font-family: 'Inter',sans-serif; font-size: 13px;
+                color: rgba(247,231,206,0.7); margin-bottom: 8px; cursor: pointer;
+              "
+              data-target="therapy"
+            >
+              Therapy
+            </div>
+            <div
+              style="
+                font-family: 'Inter',sans-serif; font-size: 13px;
+                color: rgba(247,231,206,0.7); margin-bottom: 8px; cursor: pointer;
+              "
+              data-target="packages"
+            >
+              Packages
+            </div>
+            <div
+              style="
+                font-family: 'Inter',sans-serif; font-size: 13px;
+                color: rgba(247,231,206,0.7); margin-bottom: 8px; cursor: pointer;
+              "
+              data-target="contact"
+            >
+              Contact
+            </div>
+          </div>
+
+          <div>
+            <div style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 14px;
+              margin-bottom: 16px; color: #c8a96e;
+            ">
+              Programs
+            </div>
+           
+            <div style="
+              font-family: 'Inter',sans-serif; font-size: 13px;
+              color: rgba(247,231,206,0.7); margin-bottom: 8px;
+            ">
+              ABA Therapy Class
+            </div>
+            <div style="
+              font-family: 'Inter',sans-serif; font-size: 13px;
+              color: rgba(247,231,206,0.7); margin-bottom: 8px;
+            ">
+              Playgroup Class
+            </div>
+           
+            
+          </div>
+
+          <div>
+            <div style="
+              font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 14px;
+              margin-bottom: 16px; color: #c8a96e;
+            ">
+              Contact
+            </div>
+            <div style="
+              font-family: 'Inter',sans-serif; font-size: 13px;
+              color: rgba(247,231,206,0.7); margin-bottom: 8px;
+            ">
+              <i class="fa-solid fa-location-dot"></i> Milagrosa Carmona, Cavite, PH
+            </div>
+            <div style="
+              font-family: 'Inter',sans-serif; font-size: 13px;
+              color: rgba(247,231,206,0.7); margin-bottom: 8px;
+            ">
+              <i class="fa-solid fa-phone"></i> +63 917 123 4567
+            </div>
+            <div style="
+              font-family: 'Inter',sans-serif; font-size: 13px;
+              color: rgba(247,231,206,0.7); margin-bottom: 16px;
+            ">
+              <i class="fa-solid fa-envelope"></i> info@cambridgeshire.com
+            </div>
+            <div style="display: flex; gap: 12px;">
+              <a href="#" style="text-decoration: none;">
+                <div style="
+                  width: 32px; height: 32px; border-radius: 50%;
+                  background: rgba(247,231,206,0.12);
+                  display: flex; align-items: center; justify-content: center;
+                  font-size: 14px; color: #f7e7ce; cursor: pointer;
+                ">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </div>
+              </a>
+              <a href="#" style="text-decoration: none;">
+                <div style="
+                  width: 32px; height: 32px; border-radius: 50%;
+                  background: rgba(247,231,206,0.12);
+                  display: flex; align-items: center; justify-content: center;
+                  font-size: 14px; color: #f7e7ce; cursor: pointer;
+                ">
+                  <i class="fa-brands fa-instagram"></i>
+                </div>
+              </a>
+              <a href="#" style="text-decoration: none;">
+                <div style="
+                  width: 32px; height: 32px; border-radius: 50%;
+                  background: rgba(247,231,206,0.12);
+                  display: flex; align-items: center; justify-content: center;
+                  font-size: 14px; color: #f7e7ce; cursor: pointer;
+                ">
+                  <i class="fa-brands fa-youtube"></i>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        
+
+        <div style="border-top: 1px solid rgba(247,231,206,0.15); padding-top: 20px; text-align: center; margin-top: 20px;">
+          <p style="
+            font-family: 'Inter',sans-serif; font-size: 12px;
+            color: rgba(247,231,206,0.45);
+          ">
+            © 2025 Cambridgeshire International Preschool Cavite. All rights reserved. | Digital Enrollment &amp; Therapy Portal
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll handler
+    function scrollToSection(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      // If element has data-target or its parent does, use that
+      var elWithTarget = target.closest('[data-target]');
+      if (elWithTarget) {
+        var sectionId = elWithTarget.getAttribute('data-target');
+        if (sectionId) {
+          scrollToSection(sectionId);
+          // close mobile menu if open
+          var mobileMenu = document.getElementById('mobileMenu');
+          if (mobileMenu && mobileMenu.classList.contains('open')) {
+            mobileMenu.classList.remove('open');
+          }
+        }
+      }
+    });
+
+    // Nav scroll behavior
+    var nav = document.getElementById('mainNav');
+    function handleScroll() {
+      if (!nav) return;
+      if (window.scrollY > 40) {
+        nav.classList.add('nav-scrolled');
+      } else {
+        nav.classList.remove('nav-scrolled');
+      }
+    }
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    // Mobile menu toggle
+    var hamburgerBtn = document.getElementById('hamburgerBtn');
+    var mobileMenu = document.getElementById('mobileMenu');
+    var closeMenuBtn = document.getElementById('closeMenuBtn');
+
+    if (hamburgerBtn && mobileMenu) {
+      hamburgerBtn.addEventListener('click', function () {
+        mobileMenu.classList.add('open');
+      });
+    }
+    if (closeMenuBtn && mobileMenu) {
+      closeMenuBtn.addEventListener('click', function () {
+        mobileMenu.classList.remove('open');
+      });
+    }
+
+    // Stats counter animation with IntersectionObserver
+    (function () {
+      var statsGrid = document.querySelector('.stats-grid');
+      if (!statsGrid || !('IntersectionObserver' in window)) return;
+
+      var animated = false;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !animated) {
+            animated = true;
+            var numbers = statsGrid.querySelectorAll('.stat-number');
+            numbers.forEach(function (numEl) {
+              var target = parseInt(numEl.getAttribute('data-target') || '0', 10);
+              var suffix = numEl.getAttribute('data-suffix') || '';
+              var start = 0;
+              var step = Math.ceil(target / 60);
+              var interval = setInterval(function () {
+                start = Math.min(start + step, target);
+                numEl.textContent = start.toString() + suffix;
+                if (start >= target) clearInterval(interval);
+              }, 20);
+            });
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(statsGrid);
+    })();
+  </script>
+</body>
+</html>

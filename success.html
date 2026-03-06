@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Enrollment Submitted — Cambridgeshire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#102c26', 'primary-fg': '#f7e7ce', secondary: '#f7e7ce', border: '#d4c4aa', muted: '#f4f5f5', 'muted-fg': '#5a7a72' }, fontFamily: { display: ['"Playfair Display"', 'serif'], body: ['"Inter"', 'sans-serif'] }, borderRadius: { card: '12px', input: '8px' }, boxShadow: { card: '0 4px 24px rgba(16,44,38,0.10)', lg: '0 8px 32px rgba(16,44,38,0.28)' } } } }</script>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+    }
+
+    .font-display {
+      font-family: "Playfair Display", serif;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    .anim {
+      animation: fadeUp .6s ease forwards;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8 relative overflow-hidden"
+  style="background:#102c26">
+
+  <!-- Dot pattern overlay -->
+  <div class="absolute inset-0 opacity-[0.07] pointer-events-none"
+    style="background-image:radial-gradient(#f7e7ce 1px,transparent 1px);background-size:24px 24px"></div>
+  <!-- Glow orb -->
+  <div class="absolute pointer-events-none"
+    style="top:50%;left:50%;transform:translate(-50%,-50%);width:70%;height:70%;background:rgba(247,231,206,0.12);border-radius:50%;filter:blur(80px)">
+  </div>
+
+  <!-- Success Card -->
+  <div class="relative z-10 w-full max-w-lg anim">
+    <div class="rounded-card text-center p-8 sm:p-12 space-y-8"
+      style="background:#f7e7ce;border:1px solid #d4c4aa;box-shadow:0 8px 48px rgba(0,0,0,0.25)">
+
+      <!-- Icon -->
+      <div class="flex flex-col items-center gap-6">
+        <div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto"
+          style="background:#102c26;border:4px solid rgba(255,255,255,0.35);box-shadow:0 8px 32px rgba(16,44,38,0.35)">
+          <svg class="w-12 h-12" style="color:#f7e7ce" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="font-display font-bold text-3xl" style="color:#102c26">Enrollment Submitted!</h1>
+          <p class="text-base leading-relaxed max-w-sm mx-auto" style="color:#5a7a72">
+            Thank you for choosing Cambridgeshire International Preschool. Your child's application is now under review.
+          </p>
+        </div>
+      </div>
+
+      <!-- Details box -->
+      <div class="rounded-xl p-5 sm:p-6 text-left"
+        style="background:rgba(255,255,255,0.78);border:1px solid rgba(212,196,170,0.5)">
+        <div class="grid grid-cols-2 gap-5">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#5a7a72">Student Name</p>
+            <p class="font-medium" style="color:#102c26">John Doe Jr.</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#5a7a72">Reference ID</p>
+            <p class="font-medium font-mono" style="color:#102c26">CMP-2026-89A4</p>
+          </div>
+          <div class="col-span-2">
+            <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:#5a7a72">Program Applied</p>
+            <p class="font-medium" style="color:#102c26">Pre-K &amp; ABA Therapy Program</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button
+          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-input font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all"
+          style="background:#102c26;color:#f7e7ce;box-shadow:0 4px 16px rgba(16,44,38,0.25)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Go to Dashboard
+        </button>
+        <button
+          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-input font-medium text-sm border-2 hover:opacity-80 active:scale-[0.98] transition-all"
+          style="border-color:#102c26;color:#102c26">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download PDF
+        </button>
+      </div>
+
+      <!-- Return link -->
+      <div class="pt-2 border-t" style="border-color:rgba(212,196,170,0.4)">
+        <a href="index.html" class="text-sm font-medium hover:underline underline-offset-4" style="color:#102c26">Return
+          to Login</a>
+      </div>
+
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Cambridgeshire Enrollment Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#102c26', 'primary-fg': '#f7e7ce', secondary: '#f7e7ce', 'secondary-fg': '#102c26', border: '#d4c4aa', muted: '#f4f5f5', 'muted-fg': '#5a7a72', destructive: '#c0392b' },
+          fontFamily: { display: ['"Poppins"', 'sans-serif'], body: ['"Inter"', 'sans-serif'] },
+          borderRadius: { card: '12px', input: '8px' },
+          boxShadow: { card: '0 4px 24px rgba(16,44,38,0.10)', lg: '0 8px 32px rgba(16,44,38,0.18)' },
+          keyframes: { fadeUp: { '0%': { opacity: '0', transform: 'translateY(16px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } },
+          animation: { 'fade-up': 'fadeUp 0.5s ease forwards' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+    }
+
+    .font-display {
+      font-family: "Poppins", sans-serif;
+    }
+
+    .delay-150 {
+      animation-delay: 150ms;
+      opacity: 0;
+    }
+
+    .delay-300 {
+      animation-delay: 300ms;
+      opacity: 0;
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- Full-screen container -->
+  <div class="min-h-screen relative flex items-center justify-center p-4 sm:p-6 lg:p-8">
+
+    <!-- Background image + overlay -->
+    <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat scale-105"
+      style="background-image:url('assets/background-login.png');filter:blur(3px)">
+    </div>
+    <div class="absolute inset-0 z-0" style="background:rgba(16,44,38,0.72)"></div>
+
+    <!-- Main content -->
+    <div class="relative z-10 w-full max-w-md flex flex-col items-center">
+
+      <!-- Logo + Header -->
+      <div class="flex flex-col items-center text-center mb-8 gap-4 animate-fade-up">
+        <div class="w-28 h-28 rounded-full bg-white flex items-center justify-center shadow-lg overflow-hidden"
+          style="box-shadow:0 8px 32px rgba(16,44,38,0.25);border:4px solid rgba(255,255,255,0.2)">
+          <img src="assets/cambridge-logo.jpg" alt="Logo">
+        </div>
+        <div class="space-y-1">
+          <h1 class="font-display font-bold text-3xl md:text-4xl leading-tight" style="color:#f7e7ce">
+            Cambridgeshire<br>International Preschool Cavite
+          </h1>
+          <p class="text-base tracking-wide" style="color:rgba(247,231,206,0.75)">Appointment &amp; Therapy
+            Portal</p>
+        </div>
+      </div>
+
+      <!-- Login Card -->
+      <div class="w-full bg-white rounded-card shadow-lg overflow-hidden animate-fade-up delay-150"
+        style="box-shadow:0 8px 32px rgba(16,44,38,0.2)">
+        <div class="p-6 sm:p-8">
+          <form onsubmit="event.preventDefault();window.location.href='register-1.html'">
+            <div class="mb-5">
+              <h2 class="font-display font-semibold text-xl text-primary">Welcome to Cambridgeshire </h2>
+              <p class="text-sm text-muted-fg mt-1">Sign in to your parent portal</p>
+            </div>
+
+            <div class="space-y-4 mb-5">
+              <!-- Email -->
+              <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-medium text-primary">Email Address</label>
+                <input type="email" placeholder="parent@example.com" required
+                  class="h-12 w-full rounded-input border border-border bg-white px-4 text-sm text-primary placeholder:text-muted-fg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all" />
+              </div>
+              <!-- Password -->
+              <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-medium text-primary">Password</label>
+                <input type="password" placeholder="••••••••" required
+                  class="h-12 w-full rounded-input border border-border bg-white px-4 text-sm text-primary placeholder:text-muted-fg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all" />
+              </div>
+            </div>
+
+            <!-- Remember + Forgot -->
+            <div class="flex items-center justify-between mb-5">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded border-border accent-primary" />
+                <span class="text-sm text-primary">Remember me</span>
+              </label>
+              <a href="forgot-password.html"
+                class="text-sm font-medium text-primary hover:opacity-70 transition-opacity">Forgot password?</a>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+              class="w-full h-12 rounded-input bg-primary text-primary-fg font-body font-medium text-base hover:opacity-90 active:scale-[0.98] transition-all shadow-card"
+              style="background:#102c26;color:#f7e7ce">
+              Sign In
+            </button>
+
+            <!-- Register link -->
+            <div class="text-center mt-5 pt-5 border-t border-border">
+              <p class="text-sm text-muted-fg">
+                Don't have an account?
+                <a href="register-1.html"
+                  class="font-medium text-primary hover:underline underline-offset-4 ml-1">Register for Enrollment</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Accordion: Terms -->
+
+    </div>
+  </div>
+
+  <script>
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const chevron = btn.querySelector('.chevron');
+      body.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+  </script>
+</body>
+
+</html>
